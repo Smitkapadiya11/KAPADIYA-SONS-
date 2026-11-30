@@ -73,7 +73,8 @@
   .reel-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
   .t-wide, .t-half, .t-card { grid-column: span 6; }
   .t-tall { grid-column: span 2; }
-  .t-wide .reel-media { aspect-ratio: 16 / 10 !important; }
+  .t-wide .reel-caption strong { font-size: 24px !important; }
+  .t-wide .reel-caption em { display: none; }
   .reel-caption, .t-wide .reel-caption { padding: 16px 76px 16px 16px; }
   .t-wide .reel-caption strong { font-size: 34px; }
   .reel-play, .t-wide .reel-play { width: 48px; height: 48px; right: 14px; bottom: 14px; }

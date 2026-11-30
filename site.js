@@ -133,9 +133,9 @@ if (fine.matches) {
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
       c.style.setProperty("--x", px * 100 + "%");
       c.style.setProperty("--y", py * 100 + "%");
-      if (!motionOff()) c.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 4}deg) rotateY(${(px - 0.5) * 5}deg)`;
+      if (!motionOff()) gsap.to(c, { rotationX: (0.5 - py) * 4, rotationY: (px - 0.5) * 5, transformPerspective: 900, duration: 0.4, ease: "power2.out", overwrite: "auto" });
     });
-    c.addEventListener("pointerleave", () => (c.style.transform = ""));
+    c.addEventListener("pointerleave", () => gsap.to(c, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }));
   });
 }
 
@@ -244,7 +244,7 @@ mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 8
     $$(".sec-head").forEach((h) => gsap.from(h.children, { y: 50, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } }));
     ScrollTrigger.batch(".need-card, .case-gallery figure, .faq details, .direct", {
       start: "top 90%", once: true,
-      onEnter: (els) => gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out" }),
+      onEnter: (els) => gsap.fromTo(els, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }),
     });
 
     // Client work: the browser tilts upright and the phone rises past it.

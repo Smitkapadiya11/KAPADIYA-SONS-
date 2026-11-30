@@ -207,7 +207,7 @@ if (balcony) {
 const enquiry = $(".enquiry-art");
 if (enquiry) {
   enquiry.innerHTML = `<rect class="phone" x="70" y="6" width="100" height="150" rx="14"/><rect class="screen" x="78" y="18" width="84" height="126" rx="6"/>
-  <g class="unit-card"><rect x="84" y="26" width="72" height="34" rx="5"/><text x="90" y="40">B-802 · 3 BHK</text><text class="dim" x="90" y="52">Available</text></g>
+  <g class="unit-card"><rect x="84" y="26" width="72" height="34" rx="5"/><text x="90" y="40">B-802 · 2 BHK</text><text class="dim" x="90" y="52">Available</text></g>
   <g class="bubble"><rect x="92" y="72" width="66" height="26" rx="8"/><text x="98" y="89">Is B-802 free?</text></g>
   <g class="bubble reply"><rect x="84" y="104" width="62" height="26" rx="8"/><text x="90" y="121">Yes — visit?</text></g>`;
 }
