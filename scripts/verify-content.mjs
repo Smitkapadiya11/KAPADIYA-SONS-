@@ -32,6 +32,8 @@ for (const f of ["hero-montage", "hero-montage-portrait"]) assert.ok(fs.statSync
 assert.ok(html.includes("og-image.jpg") && fs.existsSync("public/og-image.jpg"));
 for (const f of ["explore", "homes", "balcony", "more"]) assert.ok(fs.existsSync(`public/work/vraj-app-${f}.webp`));
 
+assert.ok(html.includes('data-open-film="spot-chase"') && fs.statSync("public/media/spot-chase.mp4").size < 10 * 1024 * 1024 && fs.existsSync("public/media/spot-chase-loop.mp4"));
+
 // Client work and live demos are linked.
 assert.ok(html.includes("https://vraj-platinum.vercel.app/"));
 assert.ok(html.includes("https://pinyoursite-kapadiya.vercel.app"));

@@ -13,6 +13,7 @@ export const films = [
   { id: "ugc-latest", label: "UGC AI AD FILM · LATEST", title: "The latest cut", meta: "00:41 · UGC AI ad film" },
   { id: "ugc-captioned", label: "UGC AI AD FILM · CREATOR STORIES", title: "Words that move", meta: "00:34 · Captioned film" },
   { id: "ugc-story", label: "UGC AI AD FILM · LONGER STORIES", title: "A little more story", meta: "01:52 · Extended showcase" },
+  { id: "spot-chase", label: "SPOTLIGHT · AI ACTION FILM", title: "No set. No car. No crew.", meta: "00:13 · 9:16 · Made with AI" },
 ];
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -73,7 +74,7 @@ if (grid) {
 }
 
 // Theatre
-const order = () => (outside || !grid ? films : films.filter((f) => !$(`[data-film="${f.id}"]`, grid)?.hidden));
+const order = () => (outside || !grid ? films : films.filter((f) => { const t = $(`[data-film="${f.id}"]`, grid); return t && !t.hidden; }));
 function show(id) {
   const list = order();
   current = Math.max(0, list.findIndex((f) => f.id === id));

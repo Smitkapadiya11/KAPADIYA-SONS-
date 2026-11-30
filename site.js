@@ -71,7 +71,7 @@ const spy = new IntersectionObserver(
   }),
   { rootMargin: "-45% 0px -50% 0px" },
 );
-["need", "premiere", "work", "property", "films"].forEach((id) => spy.observe($("#" + id)));
+["need", "premiere", "work", "spotlight", "property", "films"].forEach((id) => spy.observe($("#" + id)));
 
 /* ---------- Menu ---------- */
 const menu = $(".menu-button"), nav = $("#navigation");
@@ -256,6 +256,9 @@ mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 8
     gsap.fromTo(".vp-cover > img", { scale: 1.16 }, { scale: 1.04, ease: "none", scrollTrigger: { trigger: ".vp-cover", start: "top bottom", end: "bottom top", scrub: 0.6 } });
     gsap.from(".vp-cover-copy > *", { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".vp-cover", start: "top 70%", once: true } });
     gsap.fromTo(".vp-phone", { y: 90, rotation: -4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.3, ease: "power4.out", scrollTrigger: { trigger: ".vp-tour", start: "top 80%", once: true } });
+    // Spotlight: the vertical film swings upright as it arrives.
+    gsap.fromTo(".spot-frame", { rotationY: wide ? -22 : 0, rotationX: 8, scale: 0.88 }, { rotationY: 0, rotationX: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".spot", start: "top 90%", end: "top 30%", scrub: 0.6 } });
+    gsap.from(".spot-copy > *", { y: 40, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".spot-copy", start: "top 80%", once: true } });
     gsap.from(".footer-big", { yPercent: 30, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".footer", start: "top 85%", once: true } });
   }
   setupPremiere(wide && tall && motion);
@@ -297,6 +300,23 @@ mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 8
   new IntersectionObserver(([e]) => { on = e.isIntersecting; schedule(DUR); }, { threshold: 0.35 }).observe(tour);
   document.addEventListener("visibilitychange", () => schedule(DUR));
   new MutationObserver(() => schedule(DUR)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+
+/* ---------- Spotlight film ---------- */
+(() => {
+  const frame = $(".spot-frame");
+  if (!frame) return;
+  const v = $("video", frame);
+  let on = false;
+  const sync = () => {
+    if (!on || motionOff() || document.hidden || $("#theatre").open) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.play().then(() => frame.classList.add("live")).catch(() => {});
+  };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }, { threshold: 0.3 }).observe(frame);
+  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("theatre-closed", sync);
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 
 /* ---------- Count-up facts ---------- */
