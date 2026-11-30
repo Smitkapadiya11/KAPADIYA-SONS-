@@ -1,7 +1,7 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite", "rewrites": [{"source":"/apartments","destination":"/apartments/index.html"}],
+  "framework": "vite",
   "headers": [
     {
       "source": "/(.*)",
@@ -28,6 +28,7 @@
         }
       ]
     }
-  ]
+  ],
+  "trailingSlash": true,
+  "cleanUrls": false
 }
-

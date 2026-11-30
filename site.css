@@ -532,3 +532,10 @@ body:after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events
   .spot-frame { border-radius: 24px; }
   .spot-play { width: 54px; height: 54px; }
 }
+
+/* SEO internal links */
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 22px 0 6px; border-top: 1px solid var(--line); margin-top: 22px; font-size: 14px; }
+.footer-links a { color: var(--mute); text-decoration: none; }
+.footer-links a:hover { color: var(--ivory); }
+.need-links { flex-wrap: wrap; }
+.screen-foot a { color: inherit; text-underline-offset: 3px; }
