@@ -86,3 +86,14 @@ These write `pinyoursite/public/world/` and `public/apartments/world/`. Renderin
 - **Screening Room** (`screening.css`, `screening.js`): all six films in a mixed-aspect bento grid (21:9, 16:9, 9:16) with filters, silent preview loops (`*-loop.mp4`, under 1 MB each) that only play on screen, and a theatre player with sound, arrows and keyboard navigation. Replaces the single UGC player.
 - **PinYourSite showcase** (`showcase.css`, `showcase.js`): an isometric SVG township drawn at runtime (plots by availability, map pins, lit tower, selectable plots with a live card) and vector cards for floors, languages, balcony view and enquiries.
 - New films: `pys-faayda` (1680×720), `pys-shown` and `pys-paper` (1280×720), H.264/AAC fast-start, about 22 MB together.
+
+## Next-gen edition — 30 November 2026
+
+The homepage now loads only `site.js` (+ `site.css`, `screening.*`, `showcase.*`, `christmas.*`). The older homepage stylesheets and scripts (`green.*`, `next.*`, `signal*`, `journey.js`, `offers*`) are no longer imported by the homepage and remain for reference.
+
+- **No prices anywhere.** Six plain-language "What do you need?" cards; every one ends in a conversation. `data-talk` links preselect the need in the contact form, which opens a prefilled WhatsApp message. `scripts/verify-content.mjs` fails the build check if a price appears.
+- **Premiere** — three new PinYourSite films (documentary, drama, heist) on a pinned, genre-tinted film stage; tabs and swipe on smaller screens.
+- **Client work** — Vraj Platinum (https://vraj-platinum.vercel.app/) case study with device mockups and project renders.
+- **Story** — scroll-driven "idea wrapped like a gift" in four steps.
+- **Screening Room** — nine films; theatre player opens from anywhere with `data-open-film`.
+- **Christmas** — gold palette, garland, baubles that jingle on touch, snow that drifts away from the cursor; switches off after 6 January.

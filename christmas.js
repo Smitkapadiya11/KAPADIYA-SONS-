@@ -47,6 +47,18 @@ if (root.dataset.season === "christmas") {
         (b) => `<span class="bauble b-${b.c}" style="left:${b.x}%;--len:${b.len}px;--r:${b.r}px;--d:${b.d}s"><svg viewBox="0 0 100 120"><line x1="50" y1="0" x2="50" y2="18"/><rect class="cap" x="40" y="14" width="20" height="12" rx="3"/><circle class="ball" cx="50" cy="70" r="44"/><path class="band" d="M10 62Q50 80 90 62M8 78Q50 96 92 78"/><path class="shine" d="M28 44Q34 34 46 30"/></svg></span>`,
       )
       .join("");
+    // Touch a bauble and it rings: a harder swing that settles back.
+    baubles.addEventListener("pointerdown", (e) => {
+      const b = e.target.closest(".bauble");
+      if (!b) return;
+      b.classList.remove("jingle");
+      void b.offsetWidth;
+      b.classList.add("jingle");
+    });
+    baubles.addEventListener("pointerover", (e) => {
+      const b = e.target.closest(".bauble");
+      if (b && !b.classList.contains("jingle")) { b.classList.add("jingle"); setTimeout(() => b.classList.remove("jingle"), 1600); }
+    });
   }
 
   // Seasonal ticker.
@@ -62,7 +74,8 @@ if (root.dataset.season === "christmas") {
   canvas.setAttribute("aria-hidden", "true");
   document.body.append(canvas);
   const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+  let W = 0, H = 0, flakes = [], raf = 0, last = 0, px = -999, py = -999, vx = 0;
+  addEventListener("pointermove", (e) => { vx = e.clientX - px; px = e.clientX; py = e.clientY; }, { passive: true });
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = innerWidth;
@@ -85,10 +98,14 @@ if (root.dataset.season === "christmas") {
     const dt = Math.min(50, t - (last || t)) / 1000;
     last = t;
     ctx.clearRect(0, 0, W, H);
+    vx *= 0.9;
     for (const f of flakes) {
       f.y += f.s * dt;
       f.w += dt * 0.8;
       f.x += Math.sin(f.w) * 0.35;
+      // Flakes near the cursor are blown along with it.
+      const dx = f.x - px, dy = f.y - py, d2 = dx * dx + dy * dy;
+      if (d2 < 14400) { const k = 1 - d2 / 14400; f.x += (dx / 120) * k * 6 + vx * 0.04 * k; f.y += (dy / 120) * k * 3; }
       if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
       ctx.globalAlpha = f.o;
       ctx.beginPath();

@@ -1,9 +1,12 @@
-// The Screening Room: a mixed-aspect film grid with silent live previews
-// and a full-screen theatre for watching any film with sound.
+// The Screening Room + theatre. Tiles play silent previews only while on screen;
+// any element with data-open-film="<id>" opens the theatre with sound.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-const films = [
+export const films = [
+  { id: "prem-wild", label: "PREMIERE · DOCUMENTARY", title: "The Plot Hunters", meta: "00:40 · PinYourSite by Kapadiya & Sons" },
+  { id: "prem-drama", label: "PREMIERE · DRAMA", title: "The Unveiling", meta: "00:40 · PinYourSite by Kapadiya & Sons" },
+  { id: "prem-heist", label: "PREMIERE · HEIST", title: "Operation Tower B", meta: "00:43 · PinYourSite by Kapadiya & Sons" },
   { id: "pys-faayda", label: "PINYOURSITE · THE EXPLAINER", title: "Aur yeh faayda", meta: "00:38 · Hindi & Gujarati · PinYourSite by Kapadiya & Sons" },
   { id: "pys-shown", label: "PINYOURSITE · AD FILM", title: "Shown, not told", meta: "00:30 · Night drive edition · PinYourSite by Kapadiya & Sons" },
   { id: "pys-paper", label: "PINYOURSITE · AD FILM", title: "From paper to skyline", meta: "00:30 · Golden hour edition · PinYourSite by Kapadiya & Sons" },
@@ -12,30 +15,31 @@ const films = [
   { id: "ugc-story", label: "UGC AI AD FILM · LONGER STORIES", title: "A little more story", meta: "01:52 · Extended showcase" },
 ];
 
-const grid = $("#reel-grid");
-if (grid) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const saveData = navigator.connection?.saveData;
-  const motionOff = () => reduce.matches || saveData || document.body.classList.contains("motion-paused");
-  const theatre = $("#theatre");
-  const player = $("#theatre-video");
-  let current = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const saveData = navigator.connection?.saveData;
+export const motionOff = () => reduce.matches || saveData || document.body.classList.contains("motion-paused");
 
-  // Silent previews: load only when a tile is on screen, pause the rest.
-  const visible = new Set();
-  const playLoop = (video) => {
-    if (motionOff() || theatre.open || document.hidden) return;
-    if (!video.src) video.src = video.dataset.src;
-    video.play().then(() => video.closest(".reel-media").classList.add("is-live")).catch(() => {});
-  };
-  const stopLoop = (video) => video.pause();
-  const syncLoops = () => $$(".reel-loop", grid).forEach((v) => (visible.has(v) ? playLoop(v) : stopLoop(v)));
+const grid = $("#reel-grid");
+const theatre = $("#theatre");
+const player = $("#theatre-video");
+let current = 0;
+let outside = false;
+
+// Silent previews
+const visible = new Set();
+const playLoop = (video) => {
+  if (motionOff() || theatre?.open || document.hidden) return;
+  if (!video.src) video.src = video.dataset.src;
+  video.play().then(() => video.closest(".reel-media")?.classList.add("is-live")).catch(() => {});
+};
+const syncLoops = () => grid && $$(".reel-loop", grid).forEach((v) => (visible.has(v) ? playLoop(v) : v.pause()));
+
+if (grid) {
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         const v = $(".reel-loop", e.target);
-        if (!v) return;
-        e.isIntersecting ? visible.add(v) : visible.delete(v);
+        if (v) e.isIntersecting ? visible.add(v) : visible.delete(v);
       });
       syncLoops();
     },
@@ -46,7 +50,6 @@ if (grid) {
   reduce.addEventListener?.("change", syncLoops);
   new MutationObserver(syncLoops).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
-  // Filters re-flow the bento grid; the View Transitions API animates it where available.
   $$("[data-reel-filter]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const f = btn.dataset.reelFilter;
@@ -63,39 +66,46 @@ if (grid) {
       requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     }),
   );
-
-  // Theatre
-  const order = () => films.filter((f) => !$(`[data-film="${f.id}"]`, grid)?.hidden);
-  function show(id) {
-    const list = order();
-    current = Math.max(0, list.findIndex((f) => f.id === id));
-    const film = list[current];
-    player.pause();
-    player.poster = `/media/${film.id}.webp`;
-    player.src = `/media/${film.id}.mp4`;
-    player.dataset.shape = film.id.startsWith("ugc") ? "tall" : film.id === "pys-faayda" ? "ultra" : "wide";
-    $("#theatre-title").textContent = film.title;
-    $("#theatre-label").textContent = "NOW SCREENING · " + film.label;
-    $("#theatre-meta").textContent = film.meta;
-    $("#theatre-count").textContent = String(current + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
-    $("#theatre-prev").disabled = list.length < 2;
-    $("#theatre-next").disabled = list.length < 2;
-    player.play().catch(() => {});
-  }
-  function step(n) {
-    const list = order();
-    show(list[(current + n + list.length) % list.length].id);
-  }
   grid.addEventListener("click", (e) => {
     const tile = e.target.closest(".reel-open");
-    if (!tile) return;
-    const id = tile.closest("[data-film]").dataset.film;
-    if (!theatre.open) {
-      theatre.showModal();
-      document.body.classList.add("modal-open", "theatre-open");
-    }
-    $$(".reel-loop", grid).forEach(stopLoop);
-    show(id);
+    if (tile) openFilm(tile.closest("[data-film]").dataset.film, false);
+  });
+}
+
+// Theatre
+const order = () => (outside || !grid ? films : films.filter((f) => !$(`[data-film="${f.id}"]`, grid)?.hidden));
+function show(id) {
+  const list = order();
+  current = Math.max(0, list.findIndex((f) => f.id === id));
+  const film = list[current];
+  player.pause();
+  player.poster = `/media/${film.id}.webp`;
+  player.src = `/media/${film.id}.mp4`;
+  $("#theatre-title").textContent = film.title;
+  $("#theatre-label").textContent = "NOW SCREENING · " + film.label;
+  $("#theatre-meta").textContent = film.meta;
+  $("#theatre-count").textContent = String(current + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
+  $("#theatre-prev").disabled = $("#theatre-next").disabled = list.length < 2;
+  player.play().catch(() => {});
+}
+function step(n) {
+  const list = order();
+  show(list[(current + n + list.length) % list.length].id);
+}
+export function openFilm(id, fromOutside = true) {
+  if (!theatre) return;
+  outside = fromOutside;
+  if (!theatre.open) {
+    theatre.showModal();
+    document.body.classList.add("modal-open", "theatre-open");
+  }
+  $$("video[data-src]").forEach((v) => v.pause());
+  show(id);
+}
+if (theatre) {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open-film]");
+    if (b) openFilm(b.dataset.openFilm, true);
   });
   $("#theatre-prev").addEventListener("click", () => step(-1));
   $("#theatre-next").addEventListener("click", () => step(1));
@@ -113,18 +123,11 @@ if (grid) {
     player.removeAttribute("src");
     player.load();
     document.body.classList.remove("modal-open", "theatre-open");
-    const back = $(`[data-film="${order()[current]?.id}"] .reel-open`, grid);
-    back?.focus({ preventScroll: true });
+    if (!outside && grid) $(`[data-film="${order()[current]?.id}"] .reel-open`, grid)?.focus({ preventScroll: true });
+    document.dispatchEvent(new Event("theatre-closed"));
     syncLoops();
   });
   player.addEventListener("error", () => {
     if (player.getAttribute("src")) $("#theatre-meta").textContent = "This film could not load. Please try another or refresh.";
-  });
-
-  // The hero's "watch the latest film" peek opens the newest PinYourSite film directly.
-  $(".latest-peek")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    $("#studio").scrollIntoView({ behavior: motionOff() ? "auto" : "smooth" });
-    setTimeout(() => $('[data-film="pys-faayda"] .reel-open', grid)?.click(), motionOff() ? 0 : 900);
   });
 }

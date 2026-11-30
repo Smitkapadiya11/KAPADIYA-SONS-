@@ -33,10 +33,13 @@
 [data-season="christmas"] .xmas-greeting { display: inline-flex; }
 .xmas-greeting svg { width: 14px; height: 14px; fill: none; stroke: var(--lime); stroke-width: 1.6; stroke-linecap: round; animation: spin 12s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-[data-season="christmas"] .hero-top { gap: 16px; flex-wrap: wrap; }
+
 
 /* Hanging baubles */
-.xmas-baubles { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; z-index: 2; }
+.xmas-baubles { position: absolute; inset: 76px 0 auto; height: 0; pointer-events: none; z-index: 2; }
+.bauble { pointer-events: auto; cursor: pointer; }
+.bauble.jingle { animation: jingle 1.6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes jingle { 0% { transform: rotate(0); } 15% { transform: rotate(18deg); } 35% { transform: rotate(-14deg); } 55% { transform: rotate(9deg); } 75% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
 [data-season="christmas"] .xmas-baubles { display: block; }
 .signal-hero { position: relative; }
 .bauble { position: absolute; top: 0; width: calc(var(--r) * 2); height: calc(var(--len) + var(--r) * 2.4); transform-origin: 50% 0; animation: sway 5.5s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }

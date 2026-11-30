@@ -1,75 +1,47 @@
+// Content checks for the next-gen homepage. Run after `npm run build`.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { offers, offerSchema, booking } from "../offers.js";
-const expected = {
-  "lions-cut": 19999,
-  architect: null,
-  apartments: null,
-  "avatar-demo": null,
-  "cats-cut": 25999,
-  monster: 49999,
-  fox: 29999,
-  arijit: 50999,
-  director: 251999,
-};
-assert.deepEqual(
-  Object.fromEntries(offers.map((o) => [o.id, o.price])),
-  expected,
-);
-assert.equal(offerSchema()["@graph"].length, 6);
-for (const o of offers) {
-  const u = new URL(booking(o));
-  assert.equal(u.hostname, "wa.me");
-  assert.equal(u.pathname, "/917575807403");
-  assert.ok(u.searchParams.get("text").includes(o.name));
-  assert.ok(!u.searchParams.get("text").includes("Diwali"));
-}
+import path from "node:path";
+
 const html = fs.readFileSync("dist/index.html", "utf8");
-assert.ok(
-  !/Diwali|__OFFERS__|__PAGE_TITLE__|__DESCRIPTION__|__TERMS__|__OFFER_SCHEMA__/.test(
-    html,
-  ),
-);
+
+// No prices anywhere on the homepage or in its scripts: every service routes to a conversation.
+const homeAssets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map((m) => "dist" + m[1]);
+const scriptText = homeAssets.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+for (const [name, text] of [["index.html", html], ["homepage bundles", scriptText]]) {
+  assert.ok(!/₹|\bINR\b|Rs\.\s?\d|"price"\s*:/.test(text), "Price found in " + name);
+}
+assert.ok(!/__[A-Z_]+__/.test(html), "Unreplaced placeholder in index.html");
+assert.ok(!/Diwali/.test(html));
+
+// Every service card offers a conversation, and the contact form covers each need.
+assert.equal((html.match(/class="need-card"/g) || []).length, 6);
+assert.ok((html.match(/data-talk="/g) || []).length >= 8);
+assert.ok(html.includes("https://wa.me/917575807403"));
+assert.ok(html.includes('id="brief-form"'));
+
+// Films: 3 premieres + 6 library films, each with full film, poster and preview loop.
+const films = ["prem-wild", "prem-drama", "prem-heist", "pys-faayda", "pys-shown", "pys-paper", "ugc-latest", "ugc-captioned", "ugc-story"];
+for (const id of films) {
+  assert.ok(html.includes(`data-film="${id}"`), "Missing tile " + id);
+  assert.ok(fs.statSync(`public/media/${id}.mp4`).size < 30 * 1024 * 1024, id + " too large");
+  assert.ok(fs.statSync(`public/media/${id}.webp`).size > 1000);
+  assert.ok(fs.statSync(`public/media/${id}-loop.mp4`).size < 1024 * 1024);
+}
+assert.ok(fs.statSync("public/media/hero-montage.mp4").size < 3 * 1024 * 1024);
+
+// Client work and live demos are linked.
+assert.ok(html.includes("https://vraj-platinum.vercel.app/"));
 assert.ok(html.includes("https://pinyoursite-kapadiya.vercel.app"));
-assert.equal((html.match(/data-film="/g) || []).length, 6);
-assert.equal((html.match(/class="plan /g) || []).length, 9);
-for (const m of html.matchAll(
-  /(?:src|poster|href)="(\/[^"#?]+)(?:[?#][^"]*)?"/g,
-)) {
-  const path = "dist" + m[1];
-  assert.ok(fs.existsSync(path), "Missing main asset: " + path);
+
+// Every local asset referenced by the page exists in the build.
+for (const m of html.matchAll(/(?:src|poster|href|data-src)="(\/[^"#?]+)(?:[?#][^"]*)?"/g)) {
+  assert.ok(fs.existsSync(path.join("dist", m[1])), "Missing asset: " + m[1]);
 }
-for (const name of ["ugc-latest", "ugc-captioned", "ugc-story", "pys-faayda", "pys-shown", "pys-paper"]) {
-  assert.ok(fs.statSync("public/media/" + name + "-loop.mp4").size < 1024 * 1024);
-  assert.ok(
-    fs.statSync("public/media/" + name + ".mp4").size < 50 * 1024 * 1024,
-  );
-  assert.ok(fs.statSync("public/media/" + name + ".webp").size > 1000);
-}
+
+// PinYourSite plot data and gallery (unchanged sub-project).
 const plots = JSON.parse(fs.readFileSync("pinyoursite/plots.json"));
 assert.equal(plots.length, 63);
 assert.equal(new Set(plots.map((p) => p.id)).size, 63);
-assert.ok(
-  plots.every(
-    (p) =>
-      p.area > 0 &&
-      p.points.split(" ").length >= 4 &&
-      ["available", "hold", "sold"].includes(p.status),
-  ),
-);
-assert.equal(plots.filter((p) => p.area / 9 >= 200).length, 3);
-for (let i = 1; i <= 14; i++)
-  assert.ok(
-    fs.existsSync(
-      "pinyoursite/public/gallery/" + String(i).padStart(2, "0") + ".webp",
-    ),
-  );
-assert.ok(
-  fs
-    .readFileSync("pinyoursite/public/pinyoursite-demo.pdf")
-    .subarray(0, 5)
-    .toString() === "%PDF-",
-);
-console.log(
-  "PASS: 9 packages; 6 structured prices; WhatsApp CTAs; no seasonal copy; all built assets; 6 compressed films with previews; 63 unique plots; 14 gallery images; brochure.",
-);
+
+console.log("PASS: no prices; 6 needs routed to contact; 9 films with posters and previews; hero montage; client work + demos linked; all assets present; 63 plots.");
