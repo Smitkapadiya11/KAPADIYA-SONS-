@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season="christmas">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -58,7 +58,8 @@
     <main id="main">
       <section class="hero signal-hero" aria-labelledby="hero-title">
         <div class="signal-grid" aria-hidden="true"></div>
-        <div class="hero-top"><span class="eyebrow"><i class="status-dot"></i> INDEPENDENT CREATIVE TECHNOLOGY STUDIO</span><span class="edition">SURAT, INDIA / AVAILABLE WORLDWIDE</span></div>
+        <div class="hero-top"><span class="eyebrow"><i class="status-dot"></i> INDEPENDENT CREATIVE TECHNOLOGY STUDIO</span><span class="xmas-only xmas-greeting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> MERRY CHRISTMAS &amp; A BRIGHT 2027</span><span class="edition">SURAT, INDIA / AVAILABLE WORLDWIDE</span></div>
+        <div class="xmas-only xmas-baubles" aria-hidden="true"></div>
         <div class="signal-stage">
           <div class="signal-art" aria-hidden="true">
             <canvas id="signal-canvas"></canvas>
@@ -76,7 +77,7 @@
           <div class="signal-chips" aria-hidden="true"><span>01 / FILM & CONTENT</span><span>02 / DIGITAL EXPERIENCES</span><span>03 / INTELLIGENT SYSTEMS</span></div>
         </div>
         <div class="hero-foot">
-          <a href="#studio" class="latest-peek"><img src="/media/ugc-latest.webp" alt="" width="45" height="58"/><span><small>NEW FROM THE STUDIO</small>Watch the latest film <b>↗</b></span><span class="play-dot">▶</span></a>
+          <a href="#studio" class="latest-peek"><img src="/media/pys-shown.webp" alt="" width="45" height="58"/><span><small>NEW · PINYOURSITE FILMS</small>Watch the latest film <b>↗</b></span><span class="play-dot">▶</span></a>
           <span class="hero-foot-note"><i></i> SCROLL TO CHANGE THE PERSPECTIVE</span>
           <button class="motion-toggle" aria-pressed="false">Pause motion <span>Ⅱ</span></button>
         </div>
@@ -149,6 +150,54 @@
           ><a href="#services">Explore every capability ↓</a>
         </div>
         <div class="work-progress" aria-hidden="true"><span></span></div></div>
+      </section>
+      <section id="showcase" class="section showcase-section" aria-labelledby="showcase-title">
+        <div class="section-heading reveal">
+          <div>
+            <span class="eyebrow"><span class="xmas-only">THIS CHRISTMAS · </span>THE NEW TOOL / PINYOURSITE</span>
+            <h2 id="showcase-title">Every plot, <br /><em>lit up.</em></h2>
+          </div>
+          <p>
+            PinYourSite turns a masterplan into a world buyers can explore.
+            Every plot, floor and flat answers back — before anyone visits the
+            site.
+          </p>
+        </div>
+        <div class="show-grid">
+          <figure class="show-card show-scene">
+            <div class="scene-head"><span class="small-pill">LIVE PROJECT VIEW</span><span class="scene-legend"><i class="lg-a"></i>Available <i class="lg-h"></i>On hold <i class="lg-s"></i>Booked</span></div>
+            <div class="scene-stage">
+              <svg id="pys-scene" viewBox="0 0 1000 640" role="img" aria-label="Vector illustration of a PinYourSite township: plots coloured by availability, map pins and a tower with lit windows"></svg>
+              <div class="plot-tip" aria-hidden="true"><small>PLOT <b id="tip-id">24</b></small><strong id="tip-area">1,820 sq ft</strong><span id="tip-more">East facing · 30 × 60 ft</span><em id="tip-status">Available</em></div>
+            </div>
+            <figcaption>Tap a plot and the camera flies in: area, dimensions, frontage and status, in one card. <span>Illustrative data.</span></figcaption>
+          </figure>
+          <article class="show-card show-floor">
+            <svg viewBox="0 0 240 220" aria-hidden="true" class="floor-art"></svg>
+            <span class="show-num">01</span><h3>Pick a floor.</h3><p>The floors above lift away and the real plan opens, with every flat clickable.</p>
+          </article>
+          <article class="show-card show-lang">
+            <div class="lang-cycle" aria-hidden="true"><span>Aa</span><span>અ</span><span>अ</span></div>
+            <span class="show-num">02</span><h3>Three languages.</h3><p>English, ગુજરાતી and हिन्दी — switched from the header, remembered per buyer.</p>
+          </article>
+          <article class="show-card show-balcony">
+            <svg viewBox="0 0 240 160" aria-hidden="true" class="balcony-art"></svg>
+            <span class="show-num">03</span><h3>See the balcony view.</h3><p>Stand at the chosen flat’s height, looking the way it actually faces.</p>
+          </article>
+          <article class="show-card show-enquiry">
+            <svg viewBox="0 0 240 160" aria-hidden="true" class="enquiry-art"></svg>
+            <span class="show-num">04</span><h3>Enquiries that arrive warm.</h3><p>Every unit opens its own link, so the buyer’s question names the exact plot or flat.</p>
+          </article>
+          <article class="show-card show-cta">
+            <span class="eyebrow">STEP INSIDE</span>
+            <h3>Two live demos. <br /><em>Zero site visits.</em></h3>
+            <div class="show-actions">
+              <a class="button lime demo-link" href="https://pinyoursite-kapadiya.vercel.app" target="_blank" rel="noopener noreferrer">Explore plots <span>↗</span></a>
+              <a class="button dark" href="/apartments/index.html">Explore apartments <span>↗</span></a>
+            </div>
+            <p class="tiny">Private quote per project · Illustrative demo data</p>
+          </article>
+        </div>
       </section>
       <section id="pinyoursite" class="section property-section">
         <div class="section-heading reveal">
@@ -224,121 +273,105 @@
         <a class="map-preview" href="/apartments/index.html"><img src="/apartments/elevation.webp" width="1920" height="1080" loading="lazy" alt="Three residential wings in the interactive apartment elevation"><span class="preview-open">Explore the towers ↗</span></a></div>
         <div class="property-copy reveal"><span class="eyebrow">PINYOURSITE / APARTMENTS</span><h3>From the skyline<br>to <em>your floor.</em></h3><p>Select a tower, explore its floors and step inside an apartment plan. Every unit opens its own area, availability and enquiry link.</p>
         <div class="property-price"><strong>Private quote</strong><span>APARTMENT EXPERIENCE / PROJECT</span></div><a class="button dark" href="/apartments/index.html">Explore the apartment demo ↗</a> <a class="under-link" href="__APARTMENTS_CONTACT__" target="_blank" rel="noopener noreferrer">Contact for pricing and more ↗</a><p class="tiny">Illustrative inventory · Three wings · 264 homes</p></div></div></section>
-      <section id="studio" class="section films-section">
+      <section id="studio" class="section films-section screening">
         <div class="section-heading reveal">
           <div>
-            <span class="eyebrow">03 / THE UGC AI AD FILM STUDIO</span>
+            <span class="eyebrow">03 / THE SCREENING ROOM</span>
             <h2>Stop the scroll. <br /><em>Start a feeling.</em></h2>
           </div>
           <p>
-            For product brands, founders and businesses with something worth
-            showing. Creator-style storytelling. Cinematic ambition. All in your
-            audience’s language.
+            Six films, two worlds: PinYourSite property films and UGC AI ad
+            films. Every frame below is live — tap any film to watch it with
+            sound.
           </p>
         </div>
-        <div class="film-layout">
-          <div class="film-editorial reveal">
+        <div class="screen-bar">
+          <div class="screen-filters" role="group" aria-label="Filter films">
+            <button type="button" class="active" data-reel-filter="all" aria-pressed="true">All films <b>06</b></button
+            ><button type="button" data-reel-filter="pys" aria-pressed="false">PinYourSite films <b>03</b></button
+            ><button type="button" data-reel-filter="ugc" aria-pressed="false">UGC ad films <b>03</b></button>
+          </div>
+          <span class="screen-note"><i></i> NOW SCREENING · SOUND ON TAP</span>
+        </div>
+        <div class="reel-grid" id="reel-grid">
+          <article class="reel-tile t-wide" data-group="pys" data-film="pys-faayda">
+            <button class="reel-open" type="button" aria-label="Watch Aur yeh faayda with sound (00:38 · Hindi & Gujarati · 21:9)">
+              <span class="reel-media" style="aspect-ratio:21 / 9">
+                <img src="/media/pys-faayda.webp" alt="PinYourSite 3D apartment towers on a Surat road, from the explainer film" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/pys-faayda-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-badge">New</span><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>01 / PINYOURSITE · THE EXPLAINER</small><strong>Aur yeh faayda</strong><em>00:38 · Hindi & Gujarati · 21:9</em></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel-tile t-half" data-group="pys" data-film="pys-shown">
+            <button class="reel-open" type="button" aria-label="Watch Shown, not told with sound (00:30 · Night drive edition)">
+              <span class="reel-media" style="aspect-ratio:16 / 9">
+                <img src="/media/pys-shown.webp" alt="A couple in a car watching a holographic apartment tower rise from a phone" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/pys-shown-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-badge">New</span><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>02 / PINYOURSITE · AD FILM</small><strong>Shown, not told</strong><em>00:30 · Night drive edition</em></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel-tile t-half" data-group="pys" data-film="pys-paper">
+            <button class="reel-open" type="button" aria-label="Watch From paper to skyline with sound (00:30 · Golden hour edition)">
+              <span class="reel-media" style="aspect-ratio:16 / 9">
+                <img src="/media/pys-paper.webp" alt="A couple on a rooftop looking over glowing plots marked with map pins" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/pys-paper-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-badge">New</span><span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>03 / PINYOURSITE · AD FILM</small><strong>From paper to skyline</strong><em>00:30 · Golden hour edition</em></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel-tile t-card film-editorial" data-group="ugc">
             <span class="small-pill">FEATURED CUT / 01</span>
             <h3>Real presence. <br />Unreal possibilities.</h3>
-            <p>
-              Your product is the main character. We build the hook, the story
-              and the world around it.
-            </p>
+            <p>Your product is the main character. We build the hook, the story and the world around it.</p>
             <div class="featured-price">
               <span>Lion’s Cut</span><strong>₹19,999</strong>
               <p>4 high-level UGC ad films <br />+ 20 campaign images</p>
             </div>
-            <a class="button lime" href="#offer-lions-cut"
-              >Meet Lion’s Cut <span>↗</span></a
-            >
-            <div class="film-note">
-              <span>✳</span>
-              <p>AI-created films. <br />Made for a human audience.</p>
-            </div>
-          </div>
-          <div class="film-player-wrap reveal">
-            <div class="video-topline">
-              <span id="video-label">01 / LATEST RELEASE</span
-              ><span class="live-pill">STUDIO SELECT</span>
-            </div>
-            <div class="video-frame">
-              <video
-                id="ugc-player"
-                controls
-                playsinline
-                preload="none"
-                poster="/media/ugc-latest.webp"
-                aria-label="Latest UGC AI ad film"
-              >
-                <source src="/media/ugc-latest.mp4" type="video/mp4" />
-                Your browser does not support video.
-                <a href="/media/ugc-latest.mp4">Download the film</a>.
-              </video>
-            </div>
-            <p id="video-title">The latest cut</p>
-            <p class="media-note">
-              Tap play for sound · AI-generated creative showcase
-            </p>
-          </div>
-          <div
-            class="film-playlist"
-            role="group"
-            aria-label="Choose a UGC film"
-          >
-            <button
-              class="film-choice active"
-              data-video="latest"
-              aria-pressed="true"
-            >
-              <img
-                src="/media/ugc-latest.webp"
-                alt=""
-                width="90"
-                height="128"
-                loading="lazy"
-              /><span
-                ><small>01 / LATEST</small><strong>The latest cut</strong
-                ><small>00:41 · UGC AI ad film</small></span
-              ><b>↗</b></button
-            ><button
-              class="film-choice"
-              data-video="captioned"
-              aria-pressed="false"
-            >
-              <img
-                src="/media/ugc-captioned.webp"
-                alt=""
-                width="90"
-                height="128"
-                loading="lazy"
-              /><span
-                ><small>02 / CREATOR STORIES</small
-                ><strong>Words that move</strong
-                ><small>00:34 · Captioned film</small></span
-              ><b>↗</b></button
-            ><button
-              class="film-choice"
-              data-video="story"
-              aria-pressed="false"
-            >
-              <img
-                src="/media/ugc-story.webp"
-                alt=""
-                width="90"
-                height="128"
-                loading="lazy"
-              /><span
-                ><small>03 / LONGER STORIES</small
-                ><strong>A little more story</strong
-                ><small>01:52 · Extended showcase</small></span
-              ><b>↗</b>
+            <a class="button lime" href="#offer-lions-cut">Meet Lion’s Cut <span>↗</span></a>
+          </article>
+          <article class="reel-tile t-tall" data-group="ugc" data-film="ugc-latest">
+            <button class="reel-open" type="button" aria-label="Watch The latest cut with sound (00:41 · UGC AI ad film)">
+              <span class="reel-media" style="aspect-ratio:9 / 16">
+                <img src="/media/ugc-latest.webp" alt="Still from the latest UGC AI ad film" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/ugc-latest-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>04 / UGC · LATEST</small><strong>The latest cut</strong><em>00:41 · UGC AI ad film</em></span>
+              </span>
             </button>
-            <div class="playlist-bottom">
-              <span>03 FILMS. ONE CREATIVE WORLD.</span>
-              <p>Choose a film. <br />Make yourself at home.</p>
-            </div>
-          </div>
+          </article>
+          <article class="reel-tile t-tall" data-group="ugc" data-film="ugc-captioned">
+            <button class="reel-open" type="button" aria-label="Watch Words that move with sound (00:34 · Captioned film)">
+              <span class="reel-media" style="aspect-ratio:9 / 16">
+                <img src="/media/ugc-captioned.webp" alt="Still from a captioned creator-story ad film" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/ugc-captioned-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>05 / UGC · CREATOR STORIES</small><strong>Words that move</strong><em>00:34 · Captioned film</em></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel-tile t-tall" data-group="ugc" data-film="ugc-story">
+            <button class="reel-open" type="button" aria-label="Watch A little more story with sound (01:52 · Extended showcase)">
+              <span class="reel-media" style="aspect-ratio:9 / 16">
+                <img src="/media/ugc-story.webp" alt="Still from an extended UGC story film" loading="lazy" />
+                <video class="reel-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/ugc-story-loop.mp4"></video>
+                <span class="reel-shade" aria-hidden="true"></span>
+                <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                <span class="reel-caption"><small>06 / UGC · LONGER STORIES</small><strong>A little more story</strong><em>01:52 · Extended showcase</em></span>
+              </span>
+            </button>
+          </article>
         </div>
+        <p class="media-note screen-foot">AI-generated creative showcase · Previews play silently · Tap for the full film with sound</p>
       </section>
       <section id="plans" class="section plans-section">
         <div class="section-heading reveal">
@@ -596,6 +629,7 @@
         <p>Human ideas. Extraordinary possibilities.</p>
         <a href="#">BACK TO TOP ↑</a>
       </div>
+      <p class="xmas-only xmas-sign">Merry Christmas from Surat — see you in 2027.</p>
       <div class="footer-word">Onwards<span>↗</span></div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> KAPADIYA & SONS</span
@@ -603,6 +637,23 @@
         ><button id="privacy-open">Privacy & project terms</button>
       </div>
     </footer>
+    <dialog id="theatre" aria-labelledby="theatre-title">
+      <div class="theatre-top">
+        <span id="theatre-label" class="eyebrow">NOW SCREENING</span>
+        <span id="theatre-count">01 / 06</span>
+        <button type="button" class="theatre-close" aria-label="Close film">✕</button>
+      </div>
+      <div class="theatre-stage">
+        <video id="theatre-video" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="theatre-bottom">
+        <div><h2 id="theatre-title">Film</h2><p id="theatre-meta"></p></div>
+        <div class="theatre-nav">
+          <button type="button" id="theatre-prev" aria-label="Previous film">←</button
+          ><button type="button" id="theatre-next" aria-label="Next film">→</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="service-dialog">
       <button class="dialog-close" aria-label="Close details">✕</button>
       <div id="dialog-content"></div>

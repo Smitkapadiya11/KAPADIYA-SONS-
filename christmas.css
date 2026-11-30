@@ -1,0 +1,89 @@
+/* Christmas edition — a palette swap plus vector decoration. Everything here is
+   scoped to html[data-season="christmas"], which christmas.js removes after 6 January. */
+.xmas-only, .xmas-svg { display: none; }
+:root { --berry: #ff4d5a; }
+
+[data-season="christmas"] {
+  --lime: #f4c76a;        /* gold foil replaces the lime accent for the season */
+  --berry: #e8323f;       /* cranberry */
+  --pine: #1f6b45;
+  --snow: #fffaf0;
+}
+[data-season="christmas"] .xmas-only { display: revert; }
+[data-season="christmas"] .xmas-svg { display: inline; }
+[data-season="christmas"] ::selection { background: var(--berry); color: #fff; }
+
+/* Header garland */
+[data-season="christmas"] .header { overflow: visible; }
+.xmas-garland { position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none; z-index: 3; }
+.xmas-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.xmas-garland .wire { fill: none; stroke: #2c3a2f; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.xmas-garland .gb rect { fill: #4b5a4e; }
+.xmas-garland .gb ellipse { animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d); }
+.g0 ellipse, .b0 { fill: #ff4f5e; --glow: #ff4f5e; }
+.g1 ellipse, .b1 { fill: #ffd36b; --glow: #ffd36b; }
+.g2 ellipse, .b2 { fill: #49e08f; --glow: #49e08f; }
+.g3 ellipse, .b3 { fill: #fff6df; --glow: #fff6df; }
+.xmas-garland .gb ellipse, .road-lights .bulb { filter: drop-shadow(0 0 4px var(--glow)); }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.road-lights .bulb { animation: twinkle 2s ease-in-out infinite; animation-delay: var(--d); }
+
+/* Hero greeting chip */
+.xmas-greeting { display: none; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--lime) 45%, transparent); border-radius: 999px; font: 10px 'Courier New', monospace; letter-spacing: .16em; color: var(--snow); background: linear-gradient(90deg, #e8323f26, #f4c76a1a); }
+[data-season="christmas"] .xmas-greeting { display: inline-flex; }
+.xmas-greeting svg { width: 14px; height: 14px; fill: none; stroke: var(--lime); stroke-width: 1.6; stroke-linecap: round; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+[data-season="christmas"] .hero-top { gap: 16px; flex-wrap: wrap; }
+
+/* Hanging baubles */
+.xmas-baubles { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; z-index: 2; }
+[data-season="christmas"] .xmas-baubles { display: block; }
+.signal-hero { position: relative; }
+.bauble { position: absolute; top: 0; width: calc(var(--r) * 2); height: calc(var(--len) + var(--r) * 2.4); transform-origin: 50% 0; animation: sway 5.5s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
+.bauble svg { position: absolute; bottom: 0; left: 0; width: 100%; height: calc(var(--r) * 2.4); overflow: visible; filter: drop-shadow(0 12px 22px #0008); }
+.bauble:before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--len) + 2px); background: linear-gradient(#ffffff10, #f4c76a99); }
+.bauble line { stroke: #f4c76a99; stroke-width: 2; }
+.bauble .cap { fill: #c9a14f; }
+.bauble .band { fill: none; stroke: #ffffff59; stroke-width: 3; }
+.bauble .shine { fill: none; stroke: #ffffffb3; stroke-width: 5; stroke-linecap: round; }
+.b-red .ball { fill: #d72a38; }
+.b-gold .ball { fill: #e9b453; }
+.b-green .ball { fill: #1f7a4d; }
+.b-snow .ball { fill: #f3efe6; }
+.b-snow .band { stroke: #e8323f88; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* Snowfall canvas sits above content, never blocks input. */
+.xmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+/* Palette touches */
+[data-season="christmas"] .new-dot { background: var(--berry); box-shadow: 0 0 10px var(--berry); }
+[data-season="christmas"] .status-dot { background: var(--berry); box-shadow: 0 0 14px var(--berry); }
+[data-season="christmas"] .ticker { background: linear-gradient(90deg, #3a0d12, #12160f 30%, #12160f 70%, #3a0d12); }
+[data-season="christmas"] .ticker span { color: var(--lime); }
+[data-season="christmas"] .manifesto { background: radial-gradient(ellipse at 20% 0%, #f9d98d, #e9b453 55%, #d39a37) !important; }
+[data-season="christmas"] .manifesto:after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23171b14' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 14v32M16 22l28 16M16 38l28-16M30 14l-4 4M30 14l4 4M30 46l-4-4M30 46l4-4'/%3E%3Cpath d='M90 74v24M80 80l20 12M80 92l20-12'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-season="christmas"] .plan.featured, [data-season="christmas"] .plan:first-child { box-shadow: inset 0 0 0 1px #f4c76a55, 0 0 80px -30px #e8323f55; }
+[data-season="christmas"] .reel-badge { background: var(--berry); }
+[data-season="christmas"] .work-open { background: var(--lime); }
+.xmas-sign { display: none; text-align: center; font: 12px 'Courier New', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); margin: 30px 0 -10px; }
+[data-season="christmas"] .xmas-sign { display: block; }
+
+/* Showcase vectors in season */
+[data-season="christmas"] .snowcap { fill: #fffaf0; }
+[data-season="christmas"] .tower-star path { fill: #ffd36b; filter: drop-shadow(0 0 10px #ffd36b); animation: twinkle 2.2s ease-in-out infinite; }
+[data-season="christmas"] .ground.f-top { fill: #1b2620; }
+
+@media (max-width: 800px) {
+  .xmas-baubles .bauble:nth-child(2), .xmas-baubles .bauble:nth-child(4) { display: none; }
+  .bauble { --len: 60px !important; }
+  .xmas-baubles .bauble:nth-child(1) { left: 74% !important; }
+  .xmas-baubles .bauble:nth-child(3) { left: 88% !important; }
+  .xmas-greeting { font-size: 8px; padding: 6px 10px; }
+  .xmas-garland { height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bauble, .xmas-garland .gb ellipse, .road-lights .bulb, .xmas-greeting svg, .tower-star path { animation: none !important; }
+}
+.motion-paused .bauble, .motion-paused .xmas-garland .gb ellipse, .motion-paused .road-lights .bulb, .motion-paused .xmas-greeting svg { animation-play-state: paused; }

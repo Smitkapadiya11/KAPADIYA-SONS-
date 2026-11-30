@@ -31,6 +31,7 @@ assert.ok(
   ),
 );
 assert.ok(html.includes("https://pinyoursite-kapadiya.vercel.app"));
+assert.equal((html.match(/data-film="/g) || []).length, 6);
 assert.equal((html.match(/class="plan /g) || []).length, 9);
 for (const m of html.matchAll(
   /(?:src|poster|href)="(\/[^"#?]+)(?:[?#][^"]*)?"/g,
@@ -38,7 +39,8 @@ for (const m of html.matchAll(
   const path = "dist" + m[1];
   assert.ok(fs.existsSync(path), "Missing main asset: " + path);
 }
-for (const name of ["ugc-latest", "ugc-captioned", "ugc-story"]) {
+for (const name of ["ugc-latest", "ugc-captioned", "ugc-story", "pys-faayda", "pys-shown", "pys-paper"]) {
+  assert.ok(fs.statSync("public/media/" + name + "-loop.mp4").size < 1024 * 1024);
   assert.ok(
     fs.statSync("public/media/" + name + ".mp4").size < 50 * 1024 * 1024,
   );
@@ -69,5 +71,5 @@ assert.ok(
     .toString() === "%PDF-",
 );
 console.log(
-  "PASS: 9 packages; 6 structured prices; WhatsApp CTAs; no seasonal copy; all built assets; 3 compressed videos; 63 unique plots; 14 gallery images; brochure.",
+  "PASS: 9 packages; 6 structured prices; WhatsApp CTAs; no seasonal copy; all built assets; 6 compressed films with previews; 63 unique plots; 14 gallery images; brochure.",
 );

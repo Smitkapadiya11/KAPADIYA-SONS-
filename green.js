@@ -1,6 +1,12 @@
 import "./green.css";
 import "./next.css";
 import "./signal.css";
+import "./screening.css";
+import "./christmas.css";
+import "./showcase.css";
+import "./christmas.js";
+import "./screening.js";
+import "./showcase.js";
 import { services as originalServices } from "./services.js";
 import { offers, terms, servicePricing } from "./offers.js";
 const select = (s) => document.querySelector(s),
@@ -253,56 +259,6 @@ select("#brief-form").addEventListener("submit", (e) => {
   );
 });
 select("#year").textContent = new Date().getFullYear();
-const video = select("#ugc-player");
-const videos = {
-  latest: { title: "The latest cut", label: "01 / LATEST RELEASE" },
-  captioned: { title: "Words that move", label: "02 / CREATOR STORIES" },
-  story: { title: "A little more story", label: "03 / LONGER STORIES" },
-};
-all("[data-video]").forEach((button) =>
-  button.addEventListener("click", () => {
-    const id = button.dataset.video;
-    video.pause();
-    video.src = "/media/ugc-" + id + ".mp4";
-    video.poster = "/media/ugc-" + id + ".webp";
-    video.setAttribute("aria-label", videos[id].title + " — UGC AI ad film");
-    select("#video-title").textContent = videos[id].title;
-    select("#video-label").textContent = videos[id].label;
-    all("[data-video]").forEach((b) => {
-      b.classList.toggle("active", b === button);
-      b.setAttribute("aria-pressed", String(b === button));
-    });
-    select(".media-note").textContent =
-      "Tap play for sound · AI-generated creative showcase";
-    video.load();
-    video.play().catch(() => {});
-  }),
-);
-video.addEventListener("error", () => {
-  select(".media-note").textContent =
-    "Could not load this film. Please try another film or refresh.";
-});
-all("[data-video]").forEach((button) =>
-  button.addEventListener("click", () => {
-    if (innerWidth < 801)
-      video.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-        block: "center",
-      });
-  }),
-);
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) video.pause();
-});
-new IntersectionObserver(
-  (entries) => {
-    if (!entries[0].isIntersecting) video.pause();
-  },
-  { threshold: 0 },
-).observe(video);
-
 // Keep the two flagship offers open; the remaining cuts disclose their full scope.
 document.querySelectorAll('.plan:not(.featured)').forEach(plan=>{
   const details=document.createElement('details');

@@ -79,3 +79,10 @@ blender --background --factory-startup --python scripts/build-apartments-world.p
 ```
 
 These write `pinyoursite/public/world/` and `public/apartments/world/`. Rendering is on demand (no frames while idle), pixel ratio adapts during slow motion, and phones get a portrait-specific camera framing.
+
+## Christmas edition + Screening Room — 30 November 2026
+
+- **Christmas edition** (`christmas.css`, `christmas.js`): gold-and-cranberry palette (the accent is now a single `--lime` variable), fairy-light garland under the header, hanging vector baubles, snowfall, seasonal ticker, a star inside the 3D portal and drifting snow in `journey.js`. It is active 20 November – 6 January and switches itself off afterwards. Preview with `?season=christmas` or `?season=off`.
+- **Screening Room** (`screening.css`, `screening.js`): all six films in a mixed-aspect bento grid (21:9, 16:9, 9:16) with filters, silent preview loops (`*-loop.mp4`, under 1 MB each) that only play on screen, and a theatre player with sound, arrows and keyboard navigation. Replaces the single UGC player.
+- **PinYourSite showcase** (`showcase.css`, `showcase.js`): an isometric SVG township drawn at runtime (plots by availability, map pins, lit tower, selectable plots with a live card) and vector cards for floors, languages, balcony view and enquiries.
+- New films: `pys-faayda` (1680×720), `pys-shown` and `pys-paper` (1280×720), H.264/AAC fast-start, about 22 MB together.
