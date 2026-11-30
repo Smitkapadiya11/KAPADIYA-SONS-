@@ -8,10 +8,14 @@
     <meta name="description" content="Kapadiya & Sons makes AI ad films, PinYourSite 3D property experiences, AI avatar content and business automation. Tell us what you need — we’ll shape the right option with you." />
     <link rel="canonical" href="https://www.kapadiya.tech/" />
     <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content="KAPADIYA & SONS — Ideas, impossible to ignore." />
     <meta property="og:description" content="AI ad films, PinYourSite 3D property experiences and business AI. One studio, from first idea to launch." />
-    <meta property="og:image" content="https://www.kapadiya.tech/media/prem-heist.webp" />
+    <meta property="og:image" content="https://www.kapadiya.tech/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Kapadiya & Sons" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.kapadiya.tech/" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -35,7 +39,7 @@
       <!-- HERO -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-film" aria-hidden="true">
-          <video class="hero-video" muted loop playsinline preload="metadata" poster="/media/hero-montage.webp" data-src="/media/hero-montage.mp4"></video>
+          <video class="hero-video" muted loop playsinline preload="none" poster="/media/hero-montage.webp" data-src="/media/hero-montage.mp4" data-src-portrait="/media/hero-montage-portrait.mp4" data-poster-portrait="/media/hero-montage-portrait.webp"></video>
           <div class="hero-veil"></div>
           <div class="hero-spot"></div>
         </div>
@@ -206,37 +210,49 @@
         <div class="sec-head">
           <span class="kicker">04 · CLIENT WORK · LIVE NOW</span>
           <h2 id="work-title">Vraj Platinum, <em>explorable from any phone.</em></h2>
+          <p>A live PinYourSite explorer for Vraj Group. Buyers walk the whole project — tower, floor, flat and balcony view — before they ever visit.</p>
         </div>
-        <div class="case">
-          <div class="case-devices">
-            <div class="device-browser">
-              <div class="db-bar"><i></i><i></i><i></i><span>vraj-platinum.vercel.app</span></div>
-              <img src="/work/vraj-desktop.webp" width="1440" height="900" alt="Vraj Platinum explorer: a 3D map of six towers with a tower picker showing availability" loading="lazy" />
+        <figure class="vp-cover">
+          <img src="/work/vraj-night.webp" width="1600" height="876" alt="The Vraj Platinum towers lit up at dusk" loading="lazy" />
+          <figcaption class="vp-cover-copy">
+            <span class="vp-logo"><img src="/work/vraj-logo.png" alt="Vraj Platinum" width="120" height="60" loading="lazy" /></span>
+            <span class="vp-meta">VRAJ GROUP · SARTHANA, SURAT</span>
+            <strong>Six G+14 towers on the 100 ft Sarthana–Gadhpur Road.</strong>
+          </figcaption>
+        </figure>
+        <div class="vp-tour">
+          <div class="vp-stage">
+            <div class="vp-phone" aria-live="polite">
+              <span class="vp-island" aria-hidden="true"></span>
+              <div class="vp-screens"><div class="vp-shots">
+                <img class="on" data-i="0" src="/work/vraj-app-explore.webp" width="660" height="1428" alt="Vraj Platinum app: the six towers in 3D with tower labels" loading="lazy" />
+                <img data-i="1" src="/work/vraj-app-homes.webp" width="660" height="1428" alt="Vraj Platinum app: tower picker showing available flats per tower" loading="lazy" />
+                <img data-i="2" src="/work/vraj-app-balcony.webp" width="660" height="1428" alt="Vraj Platinum app: balcony view mode from the 14th floor" loading="lazy" />
+                <img data-i="3" src="/work/vraj-app-more.webp" width="660" height="1428" alt="Vraj Platinum app: menu with all 336 homes, sample flat, gallery, location and brochure" loading="lazy" />
+              </div></div>
             </div>
-            <div class="device-phone"><img src="/work/vraj-phone.webp" width="390" height="844" alt="Vraj Platinum explorer on a phone with tower labels and a bottom navigation bar" loading="lazy" /></div>
-            <span class="case-badge"><img src="/work/vraj-logo.png" alt="Vraj Platinum logo" width="120" height="60" loading="lazy" /></span>
+            <span class="vp-glow" aria-hidden="true"></span>
           </div>
-          <div class="case-copy">
-            <span class="case-client">VRAJ GROUP · SARTHANA, SURAT</span>
-            <p class="case-lede">A residence explorer for six G+14 towers on the 100 ft Sarthana–Gadhpur Road. Buyers choose a tower, a floor and a flat — before they ever visit.</p>
-            <ul class="case-facts"><li><b>6</b><span>towers</span></li><li><b>G+14</b><span>floors each</span></li><li><b>336</b><span>homes mapped</span></li><li><b>3</b><span>languages</span></li></ul>
-            <ul class="case-list">
-              <li>3D drone tour of the whole site</li>
-              <li>Tower → floor → flat selector with availability</li>
-              <li>Real balcony view from the 14th floor</li>
-              <li>Furnished 3D interior walkthrough</li>
-              <li>Cost and EMI calculator, enquiries straight to WhatsApp</li>
+          <div class="vp-side">
+            <ol class="vp-steps" role="tablist" aria-label="Tour the Vraj Platinum app">
+              <li><button type="button" role="tab" aria-selected="true" class="on" data-i="0"><b>01</b><span><strong>See the whole site in 3D</strong><em>Six towers on the real road, by day or night, with a drone tour.</em></span><i></i></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-i="1"><b>02</b><span><strong>Pick a tower and a flat</strong><em>Live availability for every tower, floor and home.</em></span><i></i></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-i="2"><b>03</b><span><strong>Stand on the balcony</strong><em>The real view from the 14th floor, in 360°.</em></span><i></i></button></li>
+              <li><button type="button" role="tab" aria-selected="false" data-i="3"><b>04</b><span><strong>Everything a buyer asks</strong><em>Sample flat, gallery, location, specs, EMI and a one-tap WhatsApp enquiry.</em></span><i></i></button></li>
+            </ol>
+            <ul class="vp-facts">
+              <li><b>6</b><span>towers</span></li><li><b>G+14</b><span>floors each</span></li><li><b>336</b><span>homes mapped</span></li><li><b>3</b><span>languages</span></li>
             </ul>
-            <div class="case-actions">
-              <a class="btn btn-accent" href="https://vraj-platinum.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+            <div class="vp-actions">
+              <a class="btn btn-accent" href="https://vraj-platinum.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live site <span aria-hidden="true">↗</span></a>
               <a class="btn btn-line" href="#talk" data-talk="A PinYourSite explorer like Vraj Platinum">Want this for your project? →</a>
             </div>
           </div>
         </div>
-        <div class="case-gallery">
-          <figure style="--ar:1.83"><img src="/work/vraj-night.webp" alt="Vraj Platinum towers lit at dusk" loading="lazy" /><figcaption>The towers at dusk</figcaption></figure>
-          <figure style="--ar:1.16"><img src="/work/vraj-balcony.webp" alt="Balcony view over the Vraj Platinum garden" loading="lazy" /><figcaption>The balcony view buyers see</figcaption></figure>
-          <figure style="--ar:1.22"><img src="/work/vraj-model.webp" alt="Scale model of the Vraj Platinum campus" loading="lazy" /><figcaption>The whole campus, in 3D</figcaption></figure>
+        <div class="case-gallery vp-gallery">
+          <figure style="--ar:1.16"><img src="/work/vraj-balcony.webp" alt="A balcony overlooking the Vraj Platinum garden" loading="lazy" /><figcaption>The balcony view buyers see</figcaption></figure>
+          <figure style="--ar:1.22"><img src="/work/vraj-model.webp" alt="Scale model of the Vraj Platinum campus" loading="lazy" /><figcaption>The whole campus</figcaption></figure>
+          <figure style="--ar:1.6" class="vp-desk"><img src="/work/vraj-desktop.webp" alt="Vraj Platinum explorer on a desktop browser with the tower picker" loading="lazy" /><figcaption>Also built for desktop</figcaption></figure>
         </div>
         <p class="tiny center">Project renders courtesy of Vraj Group. Explorer built by PinYourSite, Kapadiya &amp; Sons.</p>
       </section>
@@ -257,6 +273,7 @@
             </div>
             <figcaption>Tap a plot and the camera flies in: area, dimensions, frontage and status, in one card. <span>Illustrative data.</span></figcaption>
           </figure>
+          <div class="show-rail">
           <article class="show-card show-floor">
             <svg viewBox="0 0 240 220" aria-hidden="true" class="floor-art"></svg>
             <span class="show-num">01</span><h3>Pick a floor.</h3><p>The floors above lift away and the real plan opens, with every flat clickable.</p>
@@ -273,6 +290,7 @@
             <svg viewBox="0 0 240 160" aria-hidden="true" class="enquiry-art"></svg>
             <span class="show-num">04</span><h3>Enquiries that arrive warm.</h3><p>Every unit opens its own link, so the buyer’s question names the exact plot or flat.</p>
           </article>
+          </div>
           <article class="show-card show-cta">
             <span class="kicker">STEP INSIDE</span>
             <h3>Two live demos. <br /><em>Zero site visits.</em></h3>

@@ -28,14 +28,16 @@ for (const id of films) {
   assert.ok(fs.statSync(`public/media/${id}.webp`).size > 1000);
   assert.ok(fs.statSync(`public/media/${id}-loop.mp4`).size < 1024 * 1024);
 }
-assert.ok(fs.statSync("public/media/hero-montage.mp4").size < 3 * 1024 * 1024);
+for (const f of ["hero-montage", "hero-montage-portrait"]) assert.ok(fs.statSync(`public/media/${f}.mp4`).size < 3 * 1024 * 1024);
+assert.ok(html.includes("og-image.jpg") && fs.existsSync("public/og-image.jpg"));
+for (const f of ["explore", "homes", "balcony", "more"]) assert.ok(fs.existsSync(`public/work/vraj-app-${f}.webp`));
 
 // Client work and live demos are linked.
 assert.ok(html.includes("https://vraj-platinum.vercel.app/"));
 assert.ok(html.includes("https://pinyoursite-kapadiya.vercel.app"));
 
 // Every local asset referenced by the page exists in the build.
-for (const m of html.matchAll(/(?:src|poster|href|data-src)="(\/[^"#?]+)(?:[?#][^"]*)?"/g)) {
+for (const m of html.matchAll(/(?:src|poster|href|data-src|data-src-portrait|data-poster-portrait)="(\/[^"#?]+)(?:[?#][^"]*)?"/g)) {
   assert.ok(fs.existsSync(path.join("dist", m[1])), "Missing asset: " + m[1]);
 }
 

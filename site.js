@@ -86,9 +86,14 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
 
 /* ---------- Hero ---------- */
 const heroVideo = $(".hero-video");
+if (matchMedia("(max-aspect-ratio: 4/5)").matches) heroVideo.poster = heroVideo.dataset.posterPortrait;
 const heroSync = () => {
   if (motionOff() || document.hidden || $("#theatre").open) return heroVideo.pause();
-  if (!heroVideo.src) heroVideo.src = heroVideo.dataset.src;
+  if (!heroVideo.src) {
+    const tall = matchMedia("(max-aspect-ratio: 4/5)").matches;
+    if (tall) heroVideo.poster = heroVideo.dataset.posterPortrait;
+    heroVideo.src = tall ? heroVideo.dataset.srcPortrait : heroVideo.dataset.src;
+  }
   heroVideo.play().catch(() => {});
 };
 let heroOn = true;
@@ -242,24 +247,60 @@ mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 8
 
     // Section headings and cards rise in.
     $$(".sec-head").forEach((h) => gsap.from(h.children, { y: 50, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } }));
-    ScrollTrigger.batch(".need-card, .case-gallery figure, .faq details, .direct", {
+    ScrollTrigger.batch(".need-card, .case-gallery figure, .faq details, .direct, .vp-steps li", {
       start: "top 90%", once: true,
       onEnter: (els) => gsap.fromTo(els, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }),
     });
 
-    // Client work: the browser tilts upright and the phone rises past it.
-    gsap.fromTo(".device-browser", { rotationX: 16, rotationY: -8, scale: 0.92 }, { rotationX: 0, rotationY: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".case", start: "top 90%", end: "top 30%", scrub: 0.6 } });
-    gsap.fromTo(".device-phone", { yPercent: 30 }, { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".case", start: "top bottom", end: "bottom top", scrub: 0.6 } });
-    gsap.from(".case-copy > *", { x: 40, opacity: 0, duration: 1, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: ".case-copy", start: "top 80%", once: true } });
-
+    // Client work: the cover settles, the phone rises into place.
+    gsap.fromTo(".vp-cover > img", { scale: 1.16 }, { scale: 1.04, ease: "none", scrollTrigger: { trigger: ".vp-cover", start: "top bottom", end: "bottom top", scrub: 0.6 } });
+    gsap.from(".vp-cover-copy > *", { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".vp-cover", start: "top 70%", once: true } });
+    gsap.fromTo(".vp-phone", { y: 90, rotation: -4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.3, ease: "power4.out", scrollTrigger: { trigger: ".vp-tour", start: "top 80%", once: true } });
     gsap.from(".footer-big", { yPercent: 30, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".footer", start: "top 85%", once: true } });
   }
   setupPremiere(wide && tall && motion);
   return () => teardownPremiere();
 });
 
+/* ---------- Vraj Platinum app tour ---------- */
+(() => {
+  const tour = $(".vp-tour");
+  if (!tour) return;
+  const shots = $$(".vp-screens img", tour), steps = $$(".vp-steps button", tour);
+  const DUR = 5000;
+  tour.style.setProperty("--vp-dur", DUR + "ms");
+  let i = 0, timer = 0, on = false;
+  const go = (n, user) => {
+    i = (n + shots.length) % shots.length;
+    shots.forEach((s, k) => s.classList.toggle("on", k === i));
+    steps.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", String(k === i)); });
+    // restart the progress bar
+    const bar = steps[i].querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    if (matchMedia("(max-width: 900px)").matches && user !== "scroll") {
+      const rail = steps[i].closest("ol");
+      rail.scrollTo({ left: steps[i].parentElement.offsetLeft - (rail.clientWidth - steps[i].parentElement.clientWidth) / 2, behavior: motionOff() ? "auto" : "smooth" });
+    }
+    schedule(user ? 9000 : DUR);
+  };
+  const schedule = (ms) => {
+    clearTimeout(timer);
+    const paused = motionOff() || !on || document.hidden;
+    tour.classList.toggle("vp-paused", paused);
+    if (!paused) timer = setTimeout(() => go(i + 1), ms);
+  };
+  steps.forEach((b, k) => b.addEventListener("click", () => go(k, true)));
+  // Swipe the phone to change screens.
+  let sx = null;
+  const phone = $(".vp-phone", tour);
+  phone.addEventListener("pointerdown", (e) => (sx = e.clientX));
+  phone.addEventListener("pointerup", (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1), true); });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; schedule(DUR); }, { threshold: 0.35 }).observe(tour);
+  document.addEventListener("visibilitychange", () => schedule(DUR));
+  new MutationObserver(() => schedule(DUR)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+
 /* ---------- Count-up facts ---------- */
-$$(".case-facts b").forEach((b) => {
+$$(".vp-facts b").forEach((b) => {
   const raw = b.textContent, m = raw.match(/\d+/);
   if (!m) return;
   const n = +m[0];

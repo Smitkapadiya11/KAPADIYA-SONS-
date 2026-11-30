@@ -79,13 +79,13 @@
 [data-season="christmas"] .ground.f-top { fill: #1b2620; }
 
 @media (max-width: 800px) {
-  .xmas-baubles .bauble:nth-child(2), .xmas-baubles .bauble:nth-child(4) { display: none; }
-  .bauble { --len: 60px !important; }
-  .xmas-baubles .bauble:nth-child(1) { left: 74% !important; }
-  .xmas-baubles .bauble:nth-child(3) { left: 88% !important; }
+  .xmas-baubles .bauble:nth-child(3), .xmas-baubles .bauble:nth-child(4) { display: none; }
+  .xmas-baubles .bauble:nth-child(1) { left: 82% !important; --len: 34px !important; --r: 22px !important; }
+  .xmas-baubles .bauble:nth-child(2) { left: 93% !important; --len: 8px !important; --r: 12px !important; }
   .xmas-greeting { font-size: 8px; padding: 6px 10px; }
   .xmas-garland { height: 24px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .bauble, .xmas-garland .gb ellipse, .road-lights .bulb, .xmas-greeting svg, .tower-star path { animation: none !important; }
 }
