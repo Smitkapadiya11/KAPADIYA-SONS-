@@ -17,6 +17,13 @@ const iso = (s) => { const m = Math.floor(s / 60), r = Math.round(s % 60); retur
 const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const film = (id) => films.find((f) => f.id === id);
 const svc = (slug) => services.find((s) => s.slug === slug);
+// each related-service card opens with that service's own still (480/800 WebP)
+const CARD_IMG = { "ai-ad-films": "ads", "ai-ugc-ads": "ugc", "pinyoursite-3d-real-estate": "property", "ai-avatar-videos": "avatar", "ai-fashion-models-try-on": "fashion", "websites-ai-automation": "systems", "ai-music-videos-short-films": "story" };
+const relCard = (r) => {
+  const k = CARD_IMG[r.slug];
+  const img = k ? `<img src="/images/need/${k}-480.webp" srcset="/images/need/${k}-480.webp 480w, /images/need/${k}-800.webp 800w" sizes="(max-width: 700px) 92vw, 360px" width="480" height="300" alt="" loading="lazy" decoding="async" />` : "";
+  return `<a href="/services/${r.slug}/">${img}<strong>${esc(r.name)}</strong><span>${esc(r.description)}</span></a>`;
+};
 
 /* ---------- Shared structured data ---------- */
 export const orgNode = {
@@ -204,7 +211,7 @@ for (const s of services) {
       ${fs.length ? `<section class="sec"><h2>Films from the studio</h2><div class="film-grid">${fs.map(filmCard).join("")}</div><p class="note">AI-generated creative showcase. AI presenters are not customer endorsements.</p></section>` : ""}
       ${stepsHtml()}
       ${faqHtml(s.faqs)}
-      <section class="sec"><h2>Related services</h2><div class="related">${s.related.map(svc).map((r) => `<a href="/services/${r.slug}/"><strong>${esc(r.name)}</strong><span>${esc(r.description)}</span></a>`).join("")}</div></section>
+      <section class="sec"><h2>Related services</h2><div class="related">${s.related.map(svc).map((r) => relCard(r)).join("")}</div></section>
       ${ctaHtml(s.talk)}
 ` + footer());
   pages.push({ path, priority: "0.9", images: [s.image], videos: fs });
@@ -333,7 +340,7 @@ for (const s of services) {
       ${breadcrumbHtml(bc)}
       <section class="hero"><div class="hero-copy"><span class="kicker">SURAT · GUJARAT · INDIA</span><h1>${esc(L.h1)}</h1><p class="lead">${esc(BRAND)} is an AI studio based in Surat, Gujarat. We help Surat businesses — textile and saree brands, real-estate developers, jewellers, retailers and service companies — make AI ad films, UGC video ads, AI model photoshoots and 3D property websites, in Gujarati, Hindi and English.</p><div class="btns"><a class="btn btn-accent" href="${wa("AI video for my Surat business")}" rel="noopener">WhatsApp us ↗</a><a class="btn btn-line" href="/services/">All services</a></div></div>
         <figure class="hero-img"><img src="/images/property-aerial.webp" alt="Aerial view of a plotted township beside a highway — the kind of project PinYourSite turns into 3D" width="1600" height="900" fetchpriority="high" /></figure></section>
-      <section class="sec"><h2>What Surat businesses ask us for</h2><div class="related">${["ai-fashion-models-try-on", "pinyoursite-3d-real-estate", "ai-ad-films", "ai-ugc-ads", "ai-avatar-videos", "websites-ai-automation"].map(svc).map((r) => `<a href="/services/${r.slug}/"><strong>${esc(r.name)}</strong><span>${esc(r.description)}</span></a>`).join("")}</div></section>
+      <section class="sec"><h2>What Surat businesses ask us for</h2><div class="related">${["ai-fashion-models-try-on", "pinyoursite-3d-real-estate", "ai-ad-films", "ai-ugc-ads", "ai-avatar-videos", "websites-ai-automation"].map(svc).map((r) => relCard(r)).join("")}</div></section>
       <section class="sec two"><div><h2>Made in Surat, for Surat — and beyond</h2><p>We understand the city’s businesses: textile houses that launch new collections every season, developers selling plots and towers across Sarthana, Vesu, Pal and the city’s edges, and families who buy after talking it through in Gujarati. Our films and property experiences are built for that buyer.</p></div><div><h2>Live from Surat</h2><p>Our PinYourSite explorer for <a href="/case-studies/vraj-platinum/">Vraj Platinum by Vraj Group</a> maps six G+14 towers and 336 homes on the 100 ft Sarthana–Gadhpur Road — in English, Gujarati and Hindi.</p></div></section>
       ${faqHtml(faqs)}
       ${ctaHtml("AI video for my Surat business")}

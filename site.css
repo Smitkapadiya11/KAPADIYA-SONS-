@@ -442,6 +442,22 @@ body:after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events
 .vp-facts b { display: block; font: 800 clamp(22px, 2.2vw, 32px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .vp-facts span { font-size: 12px; color: var(--mute); }
 .vp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.vp-walk { position: relative; display: block; margin-top: clamp(40px, 6vw, 80px); border-radius: 28px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; color: var(--ivory); text-decoration: none; isolation: isolate; }
+.vp-walk > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); z-index: -1; }
+.vp-walk:after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0d12e0 0%, #0b0d1288 30%, transparent 56%), linear-gradient(0deg, #0b0d1299, transparent 38%); }
+.vp-walk:hover > img { transform: scale(1.06); }
+.vp-walk-copy { position: absolute; left: clamp(22px, 4vw, 56px); bottom: clamp(22px, 4vw, 56px); max-width: 460px; display: grid; gap: 14px; justify-items: start; }
+.vp-walk-copy strong { font: 800 clamp(24px, 2.8vw, 40px)/1.06 var(--display); letter-spacing: -.035em; }
+.vp-walk-sub { color: #d4d6dc; font-size: 15px; line-height: 1.5; }
+.vp-walk-btn { pointer-events: none; }
+.vp-walk-tag { position: absolute; top: 18px; right: 18px; font: 600 10px var(--mono); letter-spacing: .16em; padding: 8px 12px; border-radius: 999px; background: rgba(11,13,18,.7); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.vp-walk-tag:before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #45d483; margin-right: 8px; box-shadow: 0 0 10px #45d483; vertical-align: 1px; }
+@media (max-width: 860px) {
+  .vp-walk { aspect-ratio: auto; display: flex; flex-direction: column; border-radius: 20px; background: var(--ink-2); }
+  .vp-walk > img { position: relative; aspect-ratio: 16 / 9; height: auto; z-index: 0; transform: none; }
+  .vp-walk:after { display: none; }
+  .vp-walk-copy { position: relative; left: auto; bottom: auto; padding: 22px; max-width: none; }
+}
 .vp-gallery { margin-top: clamp(40px, 6vw, 80px); }
 .vp-desk img { object-position: left top; }
 
