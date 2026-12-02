@@ -460,6 +460,10 @@ body:after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events
 }
 .vp-gallery { margin-top: clamp(40px, 6vw, 80px); }
 .vp-desk img { object-position: left top; }
+.vp-gallery { flex-wrap: wrap; }
+.vp-break { flex-basis: 100%; height: 0; }
+.vp-gallery .vp-wide { flex: 1 1 calc(50% - 7px); }
+@media (max-width: 860px) { .vp-gallery .vp-wide { flex-basis: 100%; } }
 
 .show-rail { display: contents; }
 /* ---------- Mobile polish ---------- */
