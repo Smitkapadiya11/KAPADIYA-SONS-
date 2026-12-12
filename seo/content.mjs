@@ -274,7 +274,7 @@ export const caseStudy = {
   h1: "Vraj Platinum: a 3D explorer for six towers and 336 homes",
   lead: "Vraj Platinum is a residential project by Vraj Group on the 100 ft Sarthana–Gadhpur Road in Surat, with six G+14 towers. Kapadiya & Sons built its PinYourSite explorer: a website where buyers see the whole project in 3D, pick a tower, floor and flat, check availability, stand on the balcony and send a WhatsApp enquiry — in English, Gujarati or Hindi.",
   facts: [["6", "towers"], ["G+14", "floors each"], ["336", "homes mapped"], ["3", "languages"]],
-  live: "https://vraj-platinum.vercel.app/",
+  live: "https://vraj-2.vercel.app/",
 };
 
 export const about = {

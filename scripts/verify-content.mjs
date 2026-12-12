@@ -35,7 +35,7 @@ for (const f of ["explore", "homes", "balcony", "more"]) assert.ok(fs.existsSync
 assert.ok(html.includes('data-open-film="spot-chase"') && fs.statSync("public/media/spot-chase.mp4").size < 10 * 1024 * 1024 && fs.existsSync("public/media/spot-chase-loop.mp4"));
 
 // Client work and live demos are linked.
-assert.ok(html.includes("https://vraj-platinum.vercel.app/"));
+assert.ok(html.includes("https://vraj-2.vercel.app/"));
 assert.ok(html.includes("https://pinyoursite-kapadiya.vercel.app"));
 
 // Every local asset referenced by the page exists in the build.

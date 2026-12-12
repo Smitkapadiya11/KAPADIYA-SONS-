@@ -93,7 +93,7 @@ The homepage now loads only `site.js` (+ `site.css`, `screening.*`, `showcase.*`
 
 - **No prices anywhere.** Six plain-language "What do you need?" cards; every one ends in a conversation. `data-talk` links preselect the need in the contact form, which opens a prefilled WhatsApp message. `scripts/verify-content.mjs` fails the build check if a price appears.
 - **Premiere** — three new PinYourSite films (documentary, drama, heist) on a pinned, genre-tinted film stage; tabs and swipe on smaller screens.
-- **Client work** — Vraj Platinum (https://vraj-platinum.vercel.app/) case study with device mockups and project renders.
+- **Client work** — Vraj Platinum (https://vraj-2.vercel.app/) case study with device mockups and project renders.
 - **Story** — scroll-driven "idea wrapped like a gift" in four steps.
 - **Screening Room** — nine films; theatre player opens from anywhere with `data-open-film`.
 - **Christmas** — gold palette, garland, baubles that jingle on touch, snow that drifts away from the cursor; switches off after 6 January.
