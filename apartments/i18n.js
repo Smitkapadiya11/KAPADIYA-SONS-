@@ -6,7 +6,7 @@ import "@fontsource/noto-sans-devanagari/devanagari-600.css";
 // Every visible string, as [English, ગુજરાતી, हिन्दी]. {n}-style tokens are filled by t().
 const S = {
   "doc.title": ["PinYourSite Apartments | 3D Residence Explorer", "PinYourSite એપાર્ટમેન્ટ્સ | 3D રેસિડેન્સ એક્સપ્લોરર", "PinYourSite अपार्टमेंट्स | 3D रेज़िडेंस एक्सप्लोरर"],
-  "brand.sub": ["APARTMENTS · KAPADIYA & SONS", "એપાર્ટમેન્ટ્સ · કાપડિયા એન્ડ સન્સ", "अपार्टमेंट्स · कपाड़िया एंड संस"],
+  "brand.sub": ["APARTMENTS · KAPADIYA TECH LABS", "એપાર્ટમેન્ટ્સ · કાપડિયા ટેક લેબ્સ", "अपार्टमेंट्स · कपाड़िया टेक लैब्स"],
   "demo": ["Demo project", "ડેમો પ્રોજેક્ટ", "डेमो प्रोजेक्ट"],
   "lang.label": ["Language", "ભાષા", "भाषा"],
   "loading": ["Raising three towers in 3D…", "ત્રણ ટાવર 3D માં તૈયાર થઈ રહ્યા છે…", "तीन टावर 3D में तैयार हो रहे हैं…"],
@@ -140,7 +140,7 @@ const S = {
   "flat.hint": ["Drag to orbit · Pinch or scroll to zoom", "ફેરવવા ખેંચો · ઝૂમ માટે પિંચ કરો", "घुमाने के लिए खींचें · ज़ूम के लिए पिंच करें"],
   "flat.fallback": ["Rendered overhead view · 3D could not load", "રેન્ડર કરેલ ઉપરનો વ્યૂ · 3D લોડ ન થયું", "रेंडर किया ऊपरी व्यू · 3D लोड नहीं हुआ"],
   "flat.alt": ["Blender rendering of the furnished sample apartment", "ફર્નિશ્ડ નમૂનાના એપાર્ટમેન્ટનું Blender રેન્ડરિંગ", "फ़र्निश्ड सैंपल अपार्टमेंट का Blender रेंडरिंग"],
-  "powered": ["POWERED BY KAPADIYA & SONS", "કાપડિયા એન્ડ સન્સ દ્વારા સંચાલિત", "कपाड़िया एंड संस द्वारा संचालित"],
+  "powered": ["POWERED BY KAPADIYA TECH LABS", "કાપડિયા ટેક લેબ્સ દ્વારા સંચાલિત", "कपाड़िया टेक लैब्स द्वारा संचालित"],
   "skip": ["Skip to project tools", "પ્રોજેક્ટ ટૂલ્સ પર જાઓ", "प्रोजेक्ट टूल्स पर जाएँ"],
 };
 

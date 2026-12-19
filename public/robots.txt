@@ -2,7 +2,7 @@
 User-agent: *
 Allow: /
 
-# AI search / answer engines (explicitly allowed so Kapadiya & Sons can be cited)
+# AI search / answer engines (explicitly allowed so Kapadiya Tech Labs can be cited)
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User

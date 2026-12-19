@@ -12,7 +12,7 @@
 
 ## Deliberate differences / limitations
 
-- Brand, project copy and contact details use Kapadiya & Sons, as requested.
+- Brand, project copy and contact details use Kapadiya Tech Labs, as requested.
 - Fixtures are a demonstration snapshot, not live realtime availability.
 - Enquiries prepare a WhatsApp draft; the original lead-storage/admin backend is not copied.
 - Satellite imagery is served by Esri through Leaflet, with attribution. The basemap stays north-up while the plan overlay uses its reference bearing. The original Google Maps key is not reused.

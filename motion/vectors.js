@@ -1,5 +1,5 @@
 /*!
- * KAPADIYA & SONS — Motion Edition · vector library
+ * KAPADIYA TECH LABS — Motion Edition · vector library
  * Every vector used by kapadiya-motion.js lives here as an inline SVG string,
  * so they can be animated stroke-by-stroke (DrawSVG) and recoloured with CSS.
  * All strokes use currentColor -> colour them from CSS with `color:`.

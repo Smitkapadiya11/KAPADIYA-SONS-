@@ -145,7 +145,7 @@ function openService(id) {
       (serviceArt[id] || "ugc-creator") +
       '.webp" alt="' +
       s.name +
-      ' creative concept"><span class="eyebrow">KAPADIYA & SONS / SERVICE EXPLORER</span><h2 id="detail-title">' +
+      ' creative concept"><span class="eyebrow">KAPADIYA TECH LABS / SERVICE EXPLORER</span><h2 id="detail-title">' +
       s.name +
       "</h2><p>" +
       s.desc +
@@ -254,7 +254,7 @@ select("#brief-form").addEventListener("submit", (e) => {
         d.get("service") +
         ".\n\nMy brief: " +
         d.get("context") +
-        "\n\nPlease share the next steps with Kapadiya & Sons.",
+        "\n\nPlease share the next steps with Kapadiya Tech Labs.",
     ),
   );
 });

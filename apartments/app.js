@@ -282,7 +282,7 @@ function detailsPanel() {
     <div class="stats"><div><span>${t("details.area")}</span><strong>${t("details.areaValue")}</strong></div><div><span>${t("details.units")}</span><strong>${t("details.unitsValue")}</strong></div></div>
     <h3>${t("details.location")}</h3><p>${t("details.place")}</p>
     <h3>${t("details.amenities")}</h3><div class="amenities">${Array.from({ length: 10 }, (_, i) => `<span>${t("amenity." + i)}</span>`).join("")}</div>
-    <h3>${t("details.links")}</h3><div class="contact-list"><a href="/">Kapadiya &amp; Sons ↗</a><a href="${directions}" target="_blank" rel="noopener">Google Maps ↗</a></div>
+    <h3>${t("details.links")}</h3><div class="contact-list"><a href="/">Kapadiya Tech Labs ↗</a><a href="${directions}" target="_blank" rel="noopener">Google Maps ↗</a></div>
     <h3>${t("details.connect")}</h3><div class="contact-list"><a href="tel:+917575807403">Smit Kapadiya · +91 75758 07403</a><a href="mailto:smitkapadiya.work@gmail.com">smitkapadiya.work@gmail.com</a></div>
     <a class="primary full" href="${wa("Hi Smit, I would like to discuss PinYourSite Apartments.")}" target="_blank" rel="noopener">WhatsApp ↗</a>`,
     "details",

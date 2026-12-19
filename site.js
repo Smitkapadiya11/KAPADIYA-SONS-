@@ -1,4 +1,4 @@
-// Kapadiya & Sons — next-gen homepage behaviour.
+// Kapadiya Tech Labs — next-gen homepage behaviour.
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./site.css";

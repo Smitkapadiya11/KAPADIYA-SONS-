@@ -4,12 +4,12 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 export const films = [
-  { id: "prem-wild", label: "PREMIERE · DOCUMENTARY", title: "The Plot Hunters", meta: "00:40 · PinYourSite by Kapadiya & Sons" },
-  { id: "prem-drama", label: "PREMIERE · DRAMA", title: "The Unveiling", meta: "00:40 · PinYourSite by Kapadiya & Sons" },
-  { id: "prem-heist", label: "PREMIERE · HEIST", title: "Operation Tower B", meta: "00:43 · PinYourSite by Kapadiya & Sons" },
-  { id: "pys-faayda", label: "PINYOURSITE · THE EXPLAINER", title: "Aur yeh faayda", meta: "00:38 · Hindi & Gujarati · PinYourSite by Kapadiya & Sons" },
-  { id: "pys-shown", label: "PINYOURSITE · AD FILM", title: "Shown, not told", meta: "00:30 · Night drive edition · PinYourSite by Kapadiya & Sons" },
-  { id: "pys-paper", label: "PINYOURSITE · AD FILM", title: "From paper to skyline", meta: "00:30 · Golden hour edition · PinYourSite by Kapadiya & Sons" },
+  { id: "prem-wild", label: "PREMIERE · DOCUMENTARY", title: "The Plot Hunters", meta: "00:40 · PinYourSite by Kapadiya Tech Labs" },
+  { id: "prem-drama", label: "PREMIERE · DRAMA", title: "The Unveiling", meta: "00:40 · PinYourSite by Kapadiya Tech Labs" },
+  { id: "prem-heist", label: "PREMIERE · HEIST", title: "Operation Tower B", meta: "00:43 · PinYourSite by Kapadiya Tech Labs" },
+  { id: "pys-faayda", label: "PINYOURSITE · THE EXPLAINER", title: "Aur yeh faayda", meta: "00:38 · Hindi & Gujarati · PinYourSite by Kapadiya Tech Labs" },
+  { id: "pys-shown", label: "PINYOURSITE · AD FILM", title: "Shown, not told", meta: "00:30 · Night drive edition · PinYourSite by Kapadiya Tech Labs" },
+  { id: "pys-paper", label: "PINYOURSITE · AD FILM", title: "From paper to skyline", meta: "00:30 · Golden hour edition · PinYourSite by Kapadiya Tech Labs" },
   { id: "ugc-latest", label: "UGC AI AD FILM · LATEST", title: "The latest cut", meta: "00:41 · UGC AI ad film" },
   { id: "ugc-captioned", label: "UGC AI AD FILM · CREATOR STORIES", title: "Words that move", meta: "00:34 · Captioned film" },
   { id: "ugc-story", label: "UGC AI AD FILM · LONGER STORIES", title: "A little more story", meta: "01:52 · Extended showcase" },

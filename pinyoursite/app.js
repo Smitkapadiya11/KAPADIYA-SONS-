@@ -64,7 +64,7 @@ function wireForms(root) {
       (f.onsubmit = (e) => {
         e.preventDefault();
         const d = new FormData(f);
-        location.assign(wa(`Hi Kapadiya & Sons, I’m ${d.get("name")} (${d.get("code")} ${d.get("phone")}). I explored ${f.dataset.enquiry} in the PinYourSite 3D demo (language: ${lang}). I’d like to discuss an interactive viewer for my project.`));
+        location.assign(wa(`Hi Kapadiya Tech Labs, I’m ${d.get("name")} (${d.get("code")} ${d.get("phone")}). I explored ${f.dataset.enquiry} in the PinYourSite 3D demo (language: ${lang}). I’d like to discuss an interactive viewer for my project.`));
       }),
   );
 }
@@ -260,7 +260,7 @@ function detailsPanel() {
     `<div class="demo-info">${t("details.tag")}</div><h3>${t("details.about")}</h3><p>${t("details.aboutText")}</p><h3>${t("details.location")}</h3><p>${t("details.place")}<br>${t("details.ref")}</p>
     <div class="stats"><div><span>${t("details.totalArea")}</span><strong>${fmt(plots.reduce((s, p) => s + p.area, 0) / 9)}</strong><small>${t("details.sqyd")}</small></div><div><span>${t("details.totalPlots")}</span><strong>63</strong><small>${t("details.demoPlots")}</small></div></div>
     <h3>${t("details.amenities")}</h3><div class="amenities">${Array.from({ length: 12 }, (_, i) => "<span>" + icon("tree") + t("amenity." + i) + "</span>").join("")}</div>
-    <div class="contact-list"><a href="https://www.kapadiya.tech" target="_blank" rel="noopener">Kapadiya & Sons ↗</a><a href="tel:+917575807403">+91 75758 07403 ↗</a><a href="mailto:smitkapadiya.work@gmail.com">smitkapadiya.work@gmail.com ↗</a></div>
+    <div class="contact-list"><a href="https://www.kapadiya.tech" target="_blank" rel="noopener">Kapadiya Tech Labs ↗</a><a href="tel:+917575807403">+91 75758 07403 ↗</a><a href="mailto:smitkapadiya.work@gmail.com">smitkapadiya.work@gmail.com ↗</a></div>
     ${enquiry("PinYourSite")}
     <h3>${t("details.by")}</h3><p>${t("details.byText")}</p><div class="contact-list"><a href="${wa("Hi Smit! Could we discuss pricing and features for PinYourSite Plots for my development?")}" target="_blank" rel="noopener">${t("details.pricing")}</a></div>`,
     "details",
@@ -273,7 +273,7 @@ function nearbyPanel() {
 function brochurePanel() {
   openPanel(
     t("brochure.title"),
-    `<div class="catalogue">${icon("file")}<h3>PinYourSite</h3><p>${t("brochure.tag")}</p><small>${t("brochure.kind")}</small></div><a class="primary full" href="/pinyoursite-demo.pdf" download>${icon("download")}${t("brochure.download")}</a><p>${t("brochure.text")}</p><a class="ghost full" href="${wa("Hi Kapadiya & Sons! I’d like to know more about PinYourSite and Architect’s Cut.")}" target="_blank" rel="noopener">${t("brochure.enquire")}</a>`,
+    `<div class="catalogue">${icon("file")}<h3>PinYourSite</h3><p>${t("brochure.tag")}</p><small>${t("brochure.kind")}</small></div><a class="primary full" href="/pinyoursite-demo.pdf" download>${icon("download")}${t("brochure.download")}</a><p>${t("brochure.text")}</p><a class="ghost full" href="${wa("Hi Kapadiya Tech Labs! I’d like to know more about PinYourSite and Architect’s Cut.")}" target="_blank" rel="noopener">${t("brochure.enquire")}</a>`,
     "brochure",
   );
 }
@@ -375,7 +375,7 @@ async function share(id) {
   if (lang !== "en") url.searchParams.set("lang", lang);
   if (navigator.share) {
     try {
-      await navigator.share({ title: "PinYourSite by Kapadiya & Sons", text: id ? t("share.text") + " · " + t("plot.n", { n: id }) : t("share.text"), url: url.href });
+      await navigator.share({ title: "PinYourSite by Kapadiya Tech Labs", text: id ? t("share.text") + " · " + t("plot.n", { n: id }) : t("share.text"), url: url.href });
       return;
     } catch (e) {
       if (e.name === "AbortError") return;

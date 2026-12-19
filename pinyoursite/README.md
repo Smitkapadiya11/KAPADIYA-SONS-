@@ -1,4 +1,4 @@
-# PinYourSite by Kapadiya & Sons
+# PinYourSite by Kapadiya Tech Labs
 
 A standalone property demonstration based on the public Radhe viewer. Uses local geometry/data, local gallery images and an independently implemented front end. It does not connect to the reference project’s lead database or reuse its credentials.
 

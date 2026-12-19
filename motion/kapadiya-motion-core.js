@@ -1,5 +1,5 @@
 /*!
- * KAPADIYA & SONS — Motion Edition (Next) · core
+ * KAPADIYA TECH LABS — Motion Edition (Next) · core
  * Scroll-driven vector animation layer for kapadiya.tech
  *
  * Engine: GSAP 3.15 (ScrollTrigger, SplitText, DrawSVG, MotionPath, ScrambleText) + Lenis smooth scroll.
@@ -175,7 +175,7 @@ export function createKapadiyaMotion(deps, userOptions = {}) {
         <div class="km-pre__wipe"></div>
         <div class="km-pre__inner">
           ${flowerFilled()}
-          <div class="km-pre__word"><span>KAPADIYA</span> <b>&amp; SONS</b></div>
+          <div class="km-pre__word"><span>KAPADIYA</span> <b>TECH LABS</b></div>
         </div>
         <div class="km-pre__count"><span>000</span>%</div>
         <div class="km-pre__meta">SURAT, INDIA ↗ EVERYWHERE</div>

@@ -110,9 +110,9 @@ export const money = (n) =>
 export const terms =
   "Prices are in INR. Confirm taxes, revisions, payment terms and delivery scope before booking. The 20-day build schedule begins after scope and required inputs are agreed. Lifetime hosting applies to websites; domain and third-party charges are confirmed separately. No payment is collected here.";
 export const pageTitle =
-  "KAPADIYA & SONS — Creative intelligence. Real momentum.";
+  "KAPADIYA TECH LABS — Creative intelligence. Real momentum.";
 export const description =
-  "UGC AI ad films, human-clone avatar videos, PinYourSite property experiences, AI websites, apps, music videos and short films. Built by Kapadiya & Sons.";
+  "UGC AI ad films, human-clone avatar videos, PinYourSite property experiences, AI websites, apps, music videos and short films. Built by Kapadiya Tech Labs.";
 const priceLabel = (p) => p.category === "property" ? "Private quote" : money(p.price);
 export const booking = (p) =>
   "https://wa.me/917575807403?text=" +
@@ -144,7 +144,7 @@ export const offerSchema = () => ({
       priceCurrency: "INR",
       url: "https://www.kapadiya.tech/#offer-" + p.id,
       description: p.items.join(". "),
-      seller: { "@type": "Organization", name: "KAPADIYA & SONS" },
+      seller: { "@type": "Organization", name: "KAPADIYA TECH LABS" },
     })),
 });
 export const renderOffers = () =>

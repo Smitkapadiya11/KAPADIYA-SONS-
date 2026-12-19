@@ -30,7 +30,7 @@ export const orgNode = {
   "@type": ["Organization", "ProfessionalService"],
   "@id": ORG,
   name: BRAND,
-  alternateName: ["Kapadiya and Sons", "KAPADIYA & SONS", "Kapadiya.tech"],
+  alternateName: ["Kapadiya Tech Labs", "KAPADIYA TECH LABS", "Kapadiya.tech"],
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` },
   image: `${SITE}/og-image.jpg`,
@@ -48,7 +48,7 @@ export const orgNode = {
   knowsAbout: ["AI ad films", "AI video production", "UGC video ads", "AI avatar videos", "AI model photoshoots", "Virtual try-on", "3D real-estate websites", "Interactive plot maps", "AI music videos", "Website development", "WhatsApp automation", "AI business automation"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Kapadiya & Sons services",
+    name: "Kapadiya Tech Labs services",
     itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": `${SITE}/services/${s.slug}/#service` } })),
   },
 };
@@ -130,7 +130,7 @@ ${header()}
     <main id="main">`;
 
 const header = () => `    <header class="hd">
-      <a class="brand" href="/" aria-label="${BRAND} home"><img src="/images/brand-eye.svg" width="44" height="35" alt="" /><span>KAPADIYA <b>&amp; SONS</b></span></a>
+      <a class="brand" href="/" aria-label="${BRAND} home"><img src="/images/brand-eye.svg" width="44" height="35" alt="" /><span>KAPADIYA <b>TECH LABS</b></span></a>
         <nav class="nav" aria-label="Main navigation">
           <a href="/services/">Services</a>
           <a href="/services/pinyoursite-3d-real-estate/">PinYourSite</a>
@@ -146,7 +146,7 @@ const footer = () => `    </main>
       <a class="ft-big" href="/#talk">Let’s make <em>something move.</em> ↗</a>
       <div class="ft-grid">
         <div>
-          <a class="brand" href="/"><img src="/images/brand-eye.svg" width="44" height="35" alt="" /><span>KAPADIYA <b>&amp; SONS</b></span></a>
+          <a class="brand" href="/"><img src="/images/brand-eye.svg" width="44" height="35" alt="" /><span>KAPADIYA <b>TECH LABS</b></span></a>
           <p>Independent AI studio for films, 3D property experiences and automation. Surat, Gujarat, India — working worldwide.</p>
           <p><a href="tel:${C.PHONE}">${C.PHONE_DISPLAY}</a><br /><a href="mailto:${C.EMAIL}">${C.EMAIL}</a><br /><a href="https://wa.me/${C.WA}" rel="noopener">WhatsApp</a> · <a href="${C.LINKEDIN}" rel="noopener me">LinkedIn</a></p>
         </div>
@@ -222,7 +222,7 @@ for (const s of services) {
   const path = "/services/";
   const url = `${SITE}${path}`;
   const title = "AI Studio Services: Ad Films, UGC Ads, 3D Real Estate & Automation";
-  const description = "Every service from Kapadiya & Sons, Surat: AI ad films, UGC video ads, PinYourSite 3D property websites, AI avatars, AI model photoshoots, websites and AI automation.";
+  const description = "Every service from Kapadiya Tech Labs, Surat: AI ad films, UGC video ads, PinYourSite 3D property websites, AI avatars, AI model photoshoots, websites and AI automation.";
   const bc = [["Home", "/"], ["Services", path]];
   const graph = [orgNode, websiteNode, pageNode(url, title, description, { "@type": "CollectionPage" }), crumbs(bc),
     { "@type": "ItemList", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/services/${s.slug}/`, name: s.name })) }];
@@ -265,8 +265,8 @@ for (const s of services) {
 {
   const path = "/films/";
   const url = `${SITE}${path}`;
-  const title = "AI Films & Ad Showcase — The Kapadiya & Sons Screening Room";
-  const description = "Watch AI ad films, UGC-style ads and PinYourSite real-estate films made by Kapadiya & Sons in Surat — documentary, drama, heist and action, all made with AI.";
+  const title = "AI Films & Ad Showcase — The Kapadiya Tech Labs Screening Room";
+  const description = "Watch AI ad films, UGC-style ads and PinYourSite real-estate films made by Kapadiya Tech Labs in Surat — documentary, drama, heist and action, all made with AI.";
   const bc = [["Home", "/"], ["Films", path]];
   const graph = [orgNode, websiteNode, pageNode(url, title, description, { "@type": "CollectionPage" }), crumbs(bc),
     { "@type": "ItemList", itemListElement: films.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/films/${f.id}/`, name: f.title })) }];
@@ -311,7 +311,7 @@ for (const s of services) {
   write(path, head({ path, title: C.about.title, description: C.about.description, image: "/images/smit-kapadiya.webp", type: "profile", graph }) + `
       ${breadcrumbHtml(bc)}
       <section class="hero"><div class="hero-copy"><span class="kicker">THE HUMAN BEHIND IT</span><h1>About Smit Kapadiya and ${esc(BRAND)}</h1><p class="lead">${esc(BRAND)} is an independent AI studio in Surat, Gujarat, founded in January 2026 by Smit Kapadiya. The studio makes AI ad films, UGC ads, AI avatar videos and AI model photoshoots, builds PinYourSite 3D experiences for real-estate developers, and creates websites and automation for businesses in India and worldwide.</p></div>
-        <figure class="hero-img portrait"><img src="/images/smit-kapadiya.webp" alt="Smit Kapadiya, founder of Kapadiya & Sons" width="1400" height="1400" fetchpriority="high" /></figure></section>
+        <figure class="hero-img portrait"><img src="/images/smit-kapadiya.webp" alt="Smit Kapadiya, founder of Kapadiya Tech Labs" width="1400" height="1400" fetchpriority="high" /></figure></section>
       <section class="sec two">
         <div><h2>“Make your next move a better one.”</h2><p>I’m Smit Kapadiya — pronounced <em>Kaa-padiya</em>. I’m an AI generalist: I build real AI workflows for real businesses. That means films that bring products to life, property experiences buyers can explore from a phone, and systems that save teams hours every week.</p><p>Every project starts with your business, not with a package. We decide together what deserves to exist, then I make it — and stay with it after launch to see how people respond.</p></div>
         <div><h2>At a glance</h2><ul class="ticks"><li>Founder &amp; AI Generalist, ${esc(BRAND)} (since January 2026)</li><li>Based in Surat, Gujarat — working with clients across India and worldwide</li><li>Bachelor of Computer Applications, CHARUSAT (2022–2025)</li><li>Works in English, Hindi and Gujarati</li><li>Live client work: <a href="/case-studies/vraj-platinum/">Vraj Platinum for Vraj Group</a></li><li><a href="${C.LINKEDIN}" rel="noopener me">Smit Kapadiya on LinkedIn ↗</a></li></ul></div>
@@ -351,8 +351,8 @@ for (const s of services) {
 /* ---------- Privacy ---------- */
 {
   const path = "/privacy/";
-  const title = "Privacy & Project Terms | Kapadiya & Sons";
-  const description = "How Kapadiya & Sons handles your information, project terms, and our rules for AI avatars, likeness permission and AI presenters.";
+  const title = "Privacy & Project Terms | Kapadiya Tech Labs";
+  const description = "How Kapadiya Tech Labs handles your information, project terms, and our rules for AI avatars, likeness permission and AI presenters.";
   const bc = [["Home", "/"], ["Privacy & project terms", path]];
   write(path, head({ path, title, description, graph: [orgNode, websiteNode, pageNode(`${SITE}${path}`, title, description), crumbs(bc)] }) + `
       ${breadcrumbHtml(bc)}
@@ -374,7 +374,7 @@ for (const s of services) {
   const homeFaqs = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map((m) => [strip(m[1]), strip(m[2])]);
   const url = `${SITE}/`;
   const graph = [orgNode, websiteNode, personNode,
-    pageNode(url, "Kapadiya & Sons — AI Ad Films, UGC Ads & 3D Real-Estate Websites", orgNode.description, { primaryImageOfPage: `${SITE}/og-image.jpg` }),
+    pageNode(url, "Kapadiya Tech Labs — AI Ad Films, UGC Ads & 3D Real-Estate Websites", orgNode.description, { primaryImageOfPage: `${SITE}/og-image.jpg` }),
     faqNode(url, homeFaqs),
     { "@type": "ItemList", "@id": `${url}#services`, name: "Services", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/services/${s.slug}/`, name: s.name })) },
     ...services.map((s) => ({ "@type": "Service", "@id": `${SITE}/services/${s.slug}/#service`, name: s.name, serviceType: s.serviceType, provider: { "@id": ORG }, url: `${SITE}/services/${s.slug}/`, areaServed: "Worldwide" })),
@@ -399,7 +399,7 @@ writeFileSync(join(ROOT, "public/robots.txt"), `# kapadiya.tech — everyone wel
 User-agent: *
 Allow: /
 
-# AI search / answer engines (explicitly allowed so Kapadiya & Sons can be cited)
+# AI search / answer engines (explicitly allowed so Kapadiya Tech Labs can be cited)
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User

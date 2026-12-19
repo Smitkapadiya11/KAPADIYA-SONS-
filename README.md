@@ -1,9 +1,9 @@
-# Kapadiya & Sons — Motion Edition
+# Kapadiya Tech Labs — Motion Edition
 
 Two Vite projects share this repository:
 
 - `/`: Kapadiya.tech, the studio website.
-- `/pinyoursite`: PinYourSite by Kapadiya & Sons, the independent interactive property demonstration.
+- `/pinyoursite`: PinYourSite by Kapadiya Tech Labs, the independent interactive property demonstration.
 
 ## Run and build
 

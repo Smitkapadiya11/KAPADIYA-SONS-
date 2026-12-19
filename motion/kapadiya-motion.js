@@ -1,5 +1,5 @@
 /*!
- * KAPADIYA & SONS — Motion Edition (Next)
+ * KAPADIYA TECH LABS — Motion Edition (Next)
  * npm / Vite entry. Usage (at the very end of green.js, or in index.html as a module):
  *   import './motion/kapadiya-motion.js';
  * Options can be set before import:  window.KM_OPTIONS = { preloader: true, cursor: true, rail: true };

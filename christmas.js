@@ -64,7 +64,7 @@ if (root.dataset.season === "christmas") {
   // Seasonal ticker.
   const ticker = $(".ticker > div");
   if (ticker) {
-    const items = ["MERRY CHRISTMAS", "CREATIVE THAT CONNECTS", "HAPPY NEW YEAR 2027", "TECHNOLOGY THAT WORKS", "NEW: PINYOURSITE FILMS", "MADE BY KAPADIYA & SONS"];
+    const items = ["MERRY CHRISTMAS", "CREATIVE THAT CONNECTS", "HAPPY NEW YEAR 2027", "TECHNOLOGY THAT WORKS", "NEW: PINYOURSITE FILMS", "MADE BY KAPADIYA TECH LABS"];
     ticker.innerHTML = [...items, ...items].map((t) => `${t} <span>❅</span> `).join("");
   }
 

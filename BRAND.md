@@ -1,6 +1,6 @@
-# KAPADIYA & SONS — identity
+# KAPADIYA TECH LABS — identity
 
-The brand name remains **KAPADIYA & SONS**. **Smit Kapadiya** is the founder.
+The brand name remains **KAPADIYA TECH LABS**. **Smit Kapadiya** is the founder.
 
 The original eye mark uses an almond outline, a circular iris containing a K, and restrained solar rays. It draws on the supplied eye reference without reproducing its detailed illustration. The mark is drawn as SVG for crisp display, with a simplified version for the browser favicon.
 
